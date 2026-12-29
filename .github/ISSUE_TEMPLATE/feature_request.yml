@@ -1,0 +1,17 @@
+name: Feature request
+description: Suggest an improvement to DGX Spark Quantization.
+body:
+  - type: textarea
+    id: task
+    attributes:
+      label: What are you trying to do?
+      description: Describe the model or evaluation task and the constraints of the target device.
+    validations:
+      required: true
+  - type: textarea
+    id: outcome
+    attributes:
+      label: What would a useful result look like?
+      description: Give an example using public or fictional data and describe any workaround.
+    validations:
+      required: true

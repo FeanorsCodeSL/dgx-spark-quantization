@@ -1,0 +1,29 @@
+name: Bug report
+description: Report a problem with a recipe, evaluation or model export.
+body:
+  - type: markdown
+    attributes:
+      value: |
+        This issue is public. Omit tokens, gated model files, private dataset examples and host details.
+        [Report a vulnerability privately](https://github.com/FeanorsCodeSL/dgx-spark-quantization/security/advisories/new).
+  - type: input
+    id: environment
+    attributes:
+      label: Environment
+      description: Include the model revision, recipe, hardware and software versions.
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: How can we reproduce this?
+      description: Use a minimal example with sample data.
+    validations:
+      required: true
+  - type: textarea
+    id: result
+    attributes:
+      label: What happened and what did you expect?
+      description: Include any relevant error message with sensitive details removed.
+    validations:
+      required: true
