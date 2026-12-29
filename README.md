@@ -1,5 +1,7 @@
 # dgx-spark-quantization
 
+[Contributing](CONTRIBUTING.md) · [Report a vulnerability privately](SECURITY.md)
+
 A reusable framework for quantizing open-weight models on a single
 **NVIDIA DGX Spark** (GB10 / SM121a, 128 GiB unified memory) and shipping
 the artifacts to Hugging Face — vLLM-loadable, eval-validated, and
