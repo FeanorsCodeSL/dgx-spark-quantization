@@ -44,6 +44,14 @@ _Avoid_: calibration [uses example inputs].
 One file holding part of a checkpoint's tensors.
 _Avoid_: checkpoint [the full set of model files].
 
+**FITQ**:
+The converter and mixed-precision weight format for the [Muse text model](runs/muse-glimmer-1.5-30b/README.md). A size request such as `10G` targets GPU weights in decimal gigabytes.
+_Avoid_: GPU memory limit [also accounts for runtime allocations].
+
+**Healing**:
+Tuning the scales in a separate copy of the converted model while preserving its packed codes.
+_Avoid_: improvement [requires a held-out comparison].
+
 ### Runtime
 
 **Memory guard**:
@@ -53,6 +61,10 @@ _Avoid_: GPU budget [a serving setting].
 **Served name**:
 The identifier the server advertises for a model and the client sends with each request.
 _Avoid_: artifact path [the directory on disk], model ID [can refer to the source repository], revision [specific source snapshot].
+
+**Drafter**:
+An assistant model that proposes tokens for the main model to check during speculative decoding.
+_Avoid_: speedup [depends on measured acceptance and processing cost].
 
 ### Evaluation
 
@@ -67,6 +79,10 @@ _Avoid_: published score [a measurement under potentially different conditions].
 **Percentage point**:
 One unit of difference between two scores expressed as percentages.
 _Avoid_: percent change [relative to a starting value].
+
+**Retention**:
+The smaller build’s score as a percentage of the original score on the same questions. Undefined for a zero baseline.
+_Avoid_: accuracy [the score itself], agreement [how often both answers match].
 
 ### Verification
 

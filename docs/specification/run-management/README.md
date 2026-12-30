@@ -11,12 +11,14 @@ This capability owns run templates, model indexes, artifact layout and manual pu
 
 [Create a run](start-run.md) once per base model. Each recipe produces a [separate artifact](artifacts.md). Check its [card](model-card.md) against the [build profile](card-profiles.md) before considering [publication](publication.md).
 
+For [Muse](../../../runs/muse-glimmer-1.5-30b/README.md), follow the run index from source verification through the Spark and Windows comparisons. Prepare the [local package](../../../runs/muse-glimmer-1.5-30b/README.md#local-card) outside the verified trial. Use the [Muse profile](card-profiles.md#muse-glimmer-15-30b-fitq) to check the optional assistant.
+
 ## Where to change it
 
 | Change | Start in |
 |---|---|
 | New run defaults | [Index](../../../templates/run/README.md) and [report](../../../templates/run/REPORT.md) |
-| Model details | [Qwen](../../../runs/qwen3.6-35b-distill/README.md) or [Nemotron](../../../runs/nemotron-3-nano-omni-30b-a3b/README.md) |
+| Model details | [Qwen](../../../runs/qwen3.6-35b-distill/README.md), [Nemotron](../../../runs/nemotron-3-nano-omni-30b-a3b/README.md) or [Muse](../../../runs/muse-glimmer-1.5-30b/README.md) |
 | Output placement | [Artifact guide](../../../artifacts/README.md) and [ignore rules](../../../.gitignore) |
 | Release requirements | [Card checks](model-card.md) and [profiles](card-profiles.md) |
 
@@ -26,6 +28,7 @@ This capability owns run templates, model indexes, artifact layout and manual pu
 |---|---|---|
 | [Initialize a run](start-run.md) | `templates/run/` | [Template copy](stories/run.md#test-contract) |
 | [Keep weights local](artifacts.md) | `artifacts/` and `.gitignore` | [Output boundaries](stories/run.md#test-contract) |
+| [Reproduce Muse](../../../runs/muse-glimmer-1.5-30b/README.md) | [Commands](../../../runs/muse-glimmer-1.5-30b/recipes/) and [report](../../../runs/muse-glimmer-1.5-30b/REPORT.md) | [Run evidence review](stories/run.md#test-contract) |
 | [Review a model card](model-card.md) | [Build profiles](card-profiles.md) and recipe writers | [Card preflight](stories/card.md#test-contract) |
 
 ## Outcomes to preserve
@@ -34,6 +37,8 @@ This capability owns run templates, model indexes, artifact layout and manual pu
 |---|---|---|
 | New runs have working links and leave existing runs intact | Copy twice | [Template copy](stories/run.md#test-contract) |
 | A build stays local alongside tracked evidence | Check the marker, shards and results | [Output boundaries](stories/run.md#test-contract) |
+| A reader can distinguish a Muse estimate from a measured result | Trace the report to commands, resource records and device | [Run evidence review](stories/run.md#test-contract) |
+| Each package has one runnable build | Check any dependent assistant against the chosen weights and its own source | [Run evidence review](stories/run.md#test-contract) |
 | Reviewers can identify the source and compatible loader | Compare metadata and reject a mismatch | [Card preflight](stories/card.md#test-contract) |
 
 ## Surface

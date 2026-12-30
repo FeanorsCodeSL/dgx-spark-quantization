@@ -1,0 +1,151 @@
+{
+  "protocol": {
+    "revision": "4bc2b4050e6e7ea0d989131dbe55d7eb5b1a72aa",
+    "files_sha256": {
+      "chat_template.jinja": "ea996e9c9830d740c1527fbd51a3dd88ef2633bbfce9a6e969b2d617af5f5be3",
+      "config.json": "31b40c168a3f00c9ad4c4c480733b3329a11223fdd50b95d286350b3098cb30e",
+      "generation_config.json": "2d4f50d0d337945659503d0f6398e624cb38b7d43f9efb61272dac9851c6cff9",
+      "model-00001-of-00012.safetensors": "92cbecd24438599fc8600ded73eb185ed89abc1dc4fb92d8613cbc9ae98bdcb9",
+      "model-00002-of-00012.safetensors": "ad167f48c44a5a82a9e4202f9ec31aa5f6f8a98c8a786f660bfc99e717a2b044",
+      "model-00003-of-00012.safetensors": "5adc0fc5668e126c84e222d1b317d7a1a4000bc1c25a2b5d70a96d51574a5cdf",
+      "model-00004-of-00012.safetensors": "eacf17a529b17c5ebfd9b5c7b9811970406bb9b7aace5cc0527de08dbca06223",
+      "model-00005-of-00012.safetensors": "d8b455f4ab64a11e553226bdfd093a595c17c7c882a02e2de98601aa6d152e39",
+      "model-00006-of-00012.safetensors": "c3e1a6c1c05831d0a19ecf19bac071d87937295b3c6cd0cdb46a283ca809d5e8",
+      "model-00007-of-00012.safetensors": "cb1b66d828c1e299b1726532997c6b18efcb9aeeb449c58ad6e1560559a48ee8",
+      "model-00008-of-00012.safetensors": "6439f7f1a08e990aeecea3b52ae5e90d6ee3e3d55a97d46f0a10272dfa904fdf",
+      "model-00009-of-00012.safetensors": "33a78917ab1bc81f583bf663fb4f2c70f05b0159f75134b27c43bf3dd75bbdd7",
+      "model-00010-of-00012.safetensors": "e894e20ca66d8c5af47f05e52884ce558fae2b165b73d3b7734a72794e78af34",
+      "model-00011-of-00012.safetensors": "97d7399778057b6d313c45b1603c43e6ca27cdc3259c0496c136d56f56557105",
+      "model-00012-of-00012.safetensors": "afabe749552c201b438c6a9a8d2fddfb5a7cddee03195f4907df1b6ed2eeb43a",
+      "model.safetensors.index.json": "4f2dfe74a36e18dc6ce8f2a45e9c44eb4bd513d689a37c0c17c0385add651780",
+      "processor_config.json": "784f0c92dc2a04ba1656d5b7f76be180d3d53a28eb20be83d1b11f8bee6849f8",
+      "tokenizer.json": "c9dbee66967b58f31a7c27f723c3760da3526ccd0427578e8905b0abb0031c4d",
+      "tokenizer_config.json": "69a5398d64dd4b539c8dda2cd66a36397950241d6846acd3e24c75ef3586137f"
+    },
+    "fitq": "96a9c26270c7af8ac18615ee94e4cc1f45f9fd1f",
+    "runtime_sha256": "8c4ebd4581747b386bde6657656546812e2841b8d032f15bb42497601dac1858",
+    "versions": {
+      "torch": "2.10.0+cu130",
+      "transformers": "5.27.1",
+      "tokenizers": "0.23.3",
+      "safetensors": "0.8.0",
+      "numpy": "2.6.0",
+      "triton": "3.6.0",
+      "ninja": "1.13.2"
+    },
+    "mode": "bf16-sdpa-no-cache",
+    "layers": 52,
+    "seed": 42,
+    "vocab": 202048,
+    "ids_sha256": [
+      "0adaf95d65b3f6138497b5c1a48db4f5becbd9f1fe50fc260560b4246a151088",
+      "8cd9c803d7633994e630b4f1155055fefd462afa80868d65fc8617dd45166d37",
+      "3a43a1899078d846d8a790944339c287ff790bef195067a790aca766f344a22f"
+    ]
+  },
+  "gpu": "NVIDIA GB10",
+  "cuda_peak_bytes": 60038921216,
+  "scope_peak_bytes": 41641549824,
+  "comparisons": [
+    {
+      "length": 32,
+      "reference_sha256": "c6a1553d9497c237a3f7e1233062917d5be8b8781458665335b79650650c7a6c",
+      "adapter_sha256": "c6a1553d9497c237a3f7e1233062917d5be8b8781458665335b79650650c7a6c",
+      "reference_top": 2395,
+      "adapter_top": 2395,
+      "max_error": 0.0
+    },
+    {
+      "length": 2048,
+      "reference_sha256": "3b748e2fce0a00a5cbeb3d1217b9d6ec82475c018e14ff52aafd1d8d132e52ea",
+      "adapter_sha256": "3b748e2fce0a00a5cbeb3d1217b9d6ec82475c018e14ff52aafd1d8d132e52ea",
+      "reference_top": 262,
+      "adapter_top": 262,
+      "max_error": 0.0
+    },
+    {
+      "length": 2049,
+      "reference_sha256": "acecc837539b14fea3f24612fceb30c1d15e2722a93163c962e648a53779a9d0",
+      "adapter_sha256": "acecc837539b14fea3f24612fceb30c1d15e2722a93163c962e648a53779a9d0",
+      "reference_top": 9985,
+      "adapter_top": 9985,
+      "max_error": 0.0
+    }
+  ],
+  "elapsed_seconds": 432.40711348699915,
+  "independent_check": {
+    "compared": "last token at each decoder block and final norm",
+    "lengths": [
+      32,
+      2048,
+      2049
+    ],
+    "matched_per_length": 53,
+    "final_logits_sha256": [
+      "c6a1553d9497c237a3f7e1233062917d5be8b8781458665335b79650650c7a6c",
+      "3b748e2fce0a00a5cbeb3d1217b9d6ec82475c018e14ff52aafd1d8d132e52ea",
+      "acecc837539b14fea3f24612fceb30c1d15e2722a93163c962e648a53779a9d0"
+    ],
+    "reference": {
+      "seconds": 339.929,
+      "peak_cuda": 56195695616,
+      "peak_cgroup": 6771994624,
+      "memory_max": "120259084288"
+    },
+    "adapter": {
+      "seconds": 12.46,
+      "peak_cuda": 5611520000,
+      "peak_cgroup": 24265355264,
+      "memory_max": "120259084288"
+    }
+  },
+  "preflight": {
+    "predicted_total_bpw": 2.872,
+    "gpu_weights_gib": 9.313,
+    "target_gb": 10.0,
+    "allocation_source": "heuristic_no_sensitivity",
+    "role_widths": {
+      "attn": {
+        "fq3": 13,
+        "fq3p5": 68,
+        "fq4": 23
+      },
+      "lm_head": {
+        "fq6": 1
+      },
+      "mlp": {
+        "fq2": 50,
+        "fq2p5": 54
+      }
+    },
+    "conversion_resources": {
+      "estimated_host_ram_gib": 18.3,
+      "estimated_gpu_vram_gib": 15.6,
+      "estimated_unified_ram_gib": 30.6,
+      "estimated_scratch_disk_gb": 575.5,
+      "estimated_scratch_ratio_orig": 9.663,
+      "estimated_hout_disk_gb": 575.5,
+      "estimated_hout_matrix_gb": 95.7,
+      "orig_model_gb": 59.6,
+      "n_gpus": 1,
+      "shared_hout_reduce": false,
+      "recommended_row_chunk": "auto",
+      "recommended_segment": "auto",
+      "basis": "calculated"
+    },
+    "fast_conversion": false,
+    "sensitivity_method": "fisher",
+    "vision": "omit",
+    "toolchain": {
+      "python": "3.12.3",
+      "torch": "2.10.0+cu130",
+      "torch_cuda": "13.0",
+      "numpy": "2.6.0",
+      "nvcc": "Cuda compilation tools, release 13.0, V13.0.88",
+      "cxx": "c++ (Ubuntu 13.3.0-6ubuntu2~24.04.2) 13.3.0"
+    },
+    "calib_sources_sha256": "e5e40a73396381513a05ab63a2ca60260c8be9aa049dbed5515aad62d5f854bf",
+    "rows": 256,
+    "seq_len": 2048
+  }
+}

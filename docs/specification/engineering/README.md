@@ -21,7 +21,8 @@ Engineering owns [dependency constraints](../../../requirements.txt), [Git exclu
 ## Conventions
 
 - For the [local classifier check](../../../README.md#quick-start), use Python 3.11+ with pytest. Install pytest separately in an isolated environment with `python -m pip install pytest`. The [classifier tests](../../../runs/nemotron-3-nano-omni-30b-a3b/recipes/test_module_classify.py) exercise the selection helper. Recipe packing and loader compatibility need separate checks.
-- For a fresh Linux recipe environment, run the following from the repository root in Bash. Only `lm-eval==0.4.11` fixes an exact version. All other entries set minimum versions. Record the resolved versions when comparing builds.
+- For Muse, run the [offline checks](../../agents/verify.md#gate-1-deterministic-checks-reference) with Python 3.11+ and pytest. For live checks use separate [FITQ conversion](../quantization/fitq-muse.md#setup) and [scoring](../evaluation/fitq-muse.md#scoring-environment) environments, plus the [Lightning CUDA build](../runtime/fitq-muse.md#prepare-the-runtime).
+- For a fresh Linux Qwen or Nemotron recipe environment, run the following from the repository root in Bash. Only `lm-eval==0.4.11` fixes an exact version. All other entries set minimum versions. Record the resolved versions when comparing builds.
 
   ```bash
   python3 -m venv .venv

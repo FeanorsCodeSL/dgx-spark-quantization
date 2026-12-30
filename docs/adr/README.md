@@ -31,6 +31,7 @@ Look here for active choices grouped by capability. Follow [documentation govern
 - [0309 — Stream checkpoint tensors into shards](0309-bounded-output.md)
 - [0310 — Stage FP8 and Nemotron beside their destinations](0310-staging.md)
 - [0311 — Write Qwen GEMM shards directly into the destination](0311-gemm-output.md)
+- [0312 — Require Muse logit parity and independent weight selection](0312-fitq-muse.md)
 
 ## Runtime
 
@@ -40,6 +41,8 @@ Look here for active choices grouped by capability. Follow [documentation govern
 - [0403 — Share host resources and the project tree](0403-container-access.md)
 - [0404 — Allow model code at startup](0404-model-code.md)
 - [0405 — Check service identity before evaluation](0405-served-identity.md)
+- [0406 — Measure Muse with one Lightning renderer](0406-fitq-muse.md)
+- [0407 — Export the complete Muse next-token distribution](0407-muse-scoring.md)
 
 ## Evaluation
 
@@ -49,3 +52,5 @@ Look here for active choices grouped by capability. Follow [documentation govern
 - [0503 — Retain summaries and logs alongside the reported scores](0503-retention.md)
 - [0504 — Separate media request checks from answer quality](0504-media-verdicts.md)
 - [0505 — Measure NVIDIA's NVFP4 checkpoint directly](0505-nvfp4.md)
+- [0506 — Compare generated Muse answers on a frozen pilot](0506-fitq-muse.md)
+- [0507 — Score every Muse choice with the benchmark harness](0507-muse-likelihood.md)

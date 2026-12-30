@@ -18,7 +18,8 @@ Apply every matching row in the same change.
 | Change | Documents to update |
 |---|---|
 | A new recipe command | Update the [Quantization](specification/quantization/README.md) topic, behavior, source, outcomes, surface and decisions. Link the new topic under `Topics` and update `Where to change it`. Add the [feature contract and index entry](specification/stories.md), [source mapping](specification/implementation.md), [navigation row](REPO_NAVIGATION_MAP.md), model index, [recipe choice](../README.md#choose-a-model) and [verification procedure](agents/verify.md). |
-| A model, output layout or release step | [Run management](specification/run-management/README.md), the affected run index, card guidance and applicable templates |
+| A model, output layout or release step | [Run management](specification/run-management/README.md), [model index](../README.md#choose-a-model), affected run guide, [card profiles](specification/run-management/card-profiles.md), [test roots](knowledge-base.json), [verification inventory](agents/verify.md#gate-1-deterministic-checks-reference) and applicable templates |
+| A pilot measurement or estimate | Link the run report to the reviewed evidence and reproduction procedure. Distinguish estimates, device limits, observed failures and measurements on the target hardware. Update [Evaluation](specification/evaluation/README.md) and the [verification inventory](agents/verify.md#gate-1-deterministic-checks-reference). |
 | A measured build, task or media check | [Evaluation](specification/evaluation/README.md), the affected model report and its evidence links |
 | A process limit or serving option | [Runtime](specification/runtime/README.md) and [verification playbook](agents/verify.md) |
 | Dependencies, shared rules or check configuration | [Engineering](specification/engineering/README.md), [references](specification/references.md) and [verification playbook](agents/verify.md) |
@@ -38,7 +39,7 @@ Apply every matching row in the same change.
 |---|---|
 | What a capability owns, how it behaves, its entry points and the outcomes to preserve | The capability's `README.md` and topics under [docs/specification/](specification/README.md) |
 | Which capability owns a source path | [implementation.md](specification/implementation.md) |
-| Model identity and architecture | [Qwen](../runs/qwen3.6-35b-distill/README.md) and [Nemotron](../runs/nemotron-3-nano-omni-30b-a3b/README.md) run indexes |
+| Model identity and architecture | [Qwen](../runs/qwen3.6-35b-distill/README.md), [Nemotron](../runs/nemotron-3-nano-omni-30b-a3b/README.md) and [Muse](../runs/muse-glimmer-1.5-30b/README.md) run indexes |
 | Release metadata, credit and citations | [Card profiles](specification/run-management/card-profiles.md) |
 | Measured results | The affected run report and the original files in its `results/` directory |
 | Terms | [GLOSSARY.md](../GLOSSARY.md) |

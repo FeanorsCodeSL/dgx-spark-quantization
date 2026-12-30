@@ -11,12 +11,15 @@ This capability owns model inspection, weight selection, calibration, packing, c
 
 [Inspect the source](inspection.md) before choosing a recipe. For Qwen choose [dynamic FP8](fp8-dynamic.md) for text or [GEMM](awq-gemm.md) to keep vision weights. For Nemotron Omni use [calibrated INT4](awq-compressed-tensors.md). [Check the files](output.md) before testing responses.
 
+For Muse, [compare BF16 logits](fitq-muse.md#parity) before converting text weights. [Verify and compare the raw and healed builds](fitq-muse.md#build) before selecting a target and pairing the assistant.
+
 ## Where to change it
 
 | Change | Start in |
 |---|---|
 | Qwen inspection, FP8 or GEMM | [Qwen recipes](../../../runs/qwen3.6-35b-distill/recipes) |
 | Nemotron inspection, calibration or selection examples | [Nemotron recipes](../../../runs/nemotron-3-nano-omni-30b-a3b/recipes) |
+| Muse parity and FITQ trial | [Muse recipes](../../../runs/muse-glimmer-1.5-30b/recipes) |
 
 ## Source and verification
 
@@ -27,6 +30,8 @@ This capability owns model inspection, weight selection, calibration, packing, c
 | Data-free packing | [GEMM](../../../runs/qwen3.6-35b-distill/recipes/awq_gemm.py) | [GEMM checks](stories/awq-gemm.md) |
 | Calibrated packing | [Nemotron](../../../runs/nemotron-3-nano-omni-30b-a3b/recipes/awq_compressed_tensors.py) | [Calibration checks](stories/awq-compressed-tensors.md) |
 | Example weight eligibility | [Classifier](../../../runs/nemotron-3-nano-omni-30b-a3b/recipes/_classify.py) | [Classifier tests](../../../runs/nemotron-3-nano-omni-30b-a3b/recipes/test_module_classify.py) |
+| Muse file and logit comparison | [Pins](../../../runs/muse-glimmer-1.5-30b/recipes/muse_source.json), [parity](../../../runs/muse-glimmer-1.5-30b/recipes/muse_parity.py) | [Parity tests](../../../runs/muse-glimmer-1.5-30b/recipes/test_muse_parity.py) |
+| FITQ stages and weight selection | [Builder](../../../runs/muse-glimmer-1.5-30b/recipes/muse_build.py) | [Build tests](../../../runs/muse-glimmer-1.5-30b/recipes/test_muse_build.py) |
 
 ## Outcomes to preserve
 
@@ -39,6 +44,8 @@ This capability owns model inspection, weight selection, calibration, packing, c
 | Packed and dense keys coexist | Inspect toy model state | `selftest` |
 | Nemotron selection matches expected totals | Check full-model counts | Manual `--dry-run` |
 | Shards agree with metadata | Compare keys with the index | Manual [checkpoint inspection](output.md#flow) |
+| Muse conversion requires matching logits at all lengths | Compare maximum error, hashes and top tokens | [FITQ-01](stories/fitq-muse.md#test-contract) |
+| Raw weights survive healing and comparisons | Check receipts and file hashes, then compare held-out scores | [FITQ-02](stories/fitq-muse.md#test-contract) |
 
 ## Surface
 
@@ -53,6 +60,8 @@ This capability owns model inspection, weight selection, calibration, packing, c
 | `awq_compressed_tensors.py --selftest` | Local user with tokenizer access | May fetch tokenizer and compresses a toy model | Reports OK or raises |
 | `awq_compressed_tensors.py --dry-run` | Approved full load and trusted source | Executes source code and loads full model | Prints counts or aborts on mismatch |
 | `awq_compressed_tensors.py` | Approved conversion and trusted source | Executes source code, may fetch calibration data and writes files | Reports size or stops on preflight, calibration or save errors |
+| `muse_parity.py` | Approved guarded GPU run | Loads source weights and writes fresh evidence | Reports exact parity or exits nonzero |
+| `muse_build.py` | Approved guarded GPU run through the requested stage | Writes plans, logs, receipts and requested weights to a trial directory | Reports last completed stage or stops on failed validation or execution |
 
 ## Architectural decisions
 
@@ -68,6 +77,7 @@ This capability owns model inspection, weight selection, calibration, packing, c
 - [Stream checkpoint tensors into shards](../../adr/0309-bounded-output.md)
 - [Stage FP8 and Nemotron beside their destinations](../../adr/0310-staging.md)
 - [Write Qwen GEMM shards directly into the destination](../../adr/0311-gemm-output.md)
+- [Require Muse logit parity and independent weight selection](../../adr/0312-fitq-muse.md)
 
 ## Topics
 
@@ -76,3 +86,4 @@ This capability owns model inspection, weight selection, calibration, packing, c
 - [Pack Qwen in AutoAWQ GEMM format](awq-gemm.md)
 - [Calibrate Nemotron Omni for compressed-tensors](awq-compressed-tensors.md)
 - [Verify a checkpoint or recover from a failed save](output.md)
+- [Check and compress Muse text weights](fitq-muse.md)
