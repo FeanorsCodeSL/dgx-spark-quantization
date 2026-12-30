@@ -87,7 +87,7 @@ Check each media verdict and the actual answers. Inspect `full/run.log` for zero
 
 For a focused ticket parse changed scripts, run the exact affected tests with visible selection and check the listed documentation paths changed. For the classifier use `python -B -m pytest -p no:cacheprovider -v runs/nemotron-3-nano-omni-30b-a3b/recipes/test_module_classify.py`. Document any missing coverage. There is no compiled build or aggregate quality target.
 
-The coordinator runs the complete sequence once per integrated wave before marking tickets done or starting dependent work. Use Bash with each failed command stopping the sequence. The inventory is 3 shell scripts, 23 Python files, 26 result JSON files and 291 pytest cases (63 classifier and 228 Muse). Reconcile additions and removals explicitly. On a host without pytest in the active interpreter the cached alternative is `uv run --offline --no-project --with pytest==9.2.0 --with packaging==26.2 --with pygments==2.20.0 python -B -m pytest -p no:cacheprovider -q runs`.
+The coordinator runs the complete sequence once per integrated wave before marking tickets done or starting dependent work. Use Bash with each failed command stopping the sequence. The inventory is 3 shell scripts, 23 Python files, 26 result JSON files and 292 pytest cases (63 classifier and 229 Muse). Reconcile additions and removals explicitly. On a host without pytest in the active interpreter the cached alternative is `uv run --offline --no-project --with pytest==9.2.0 --with packaging==26.2 --with pygments==2.20.0 python -B -m pytest -p no:cacheprovider -q runs`.
 
 ```bash
 set -e

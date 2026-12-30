@@ -199,3 +199,15 @@ def test_cli_rejects_wrong_task_invalid_limit_and_overwrite_before_live_imports(
         assert exc.value.code == 2
     assert likelihood.main([*args, "mmlu"]) == 1
     assert output.read_text(encoding="utf-8") == "unchanged"
+
+
+def test_cli_rejects_linked_exchange_before_opening_model(tmp_path, capsys):
+    actual = tmp_path / "private"
+    actual.mkdir()
+    link = tmp_path / "alias"
+    link.symlink_to(actual, target_is_directory=True)
+    output = tmp_path / "scores.json"
+    assert likelihood.main(["--model", "muse", "--tokenizer", str(tmp_path), "--exchange", str(link),
+                            "--url", "http://127.0.0.1:8080/v1", "--output", str(output), "--task", "mmlu"]) == 1
+    assert "exchange directory" in capsys.readouterr().err
+    assert not output.exists() and not list(actual.iterdir())

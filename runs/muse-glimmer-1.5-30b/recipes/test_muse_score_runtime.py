@@ -102,14 +102,18 @@ def snapshot(seed, length):
 
 
 class LightningHandler(BaseHTTPRequestHandler):
+    protocol_version = "HTTP/1.1"
+
     def log_message(self, *args):
         pass
 
     def send_json(self, data, status=200):
+        payload = json.dumps(data).encode()
         self.send_response(status)
         self.send_header("Content-Type", "application/json")
+        self.send_header("Content-Length", str(len(payload)))
         self.end_headers()
-        self.wfile.write(json.dumps(data).encode())
+        self.wfile.write(payload)
 
     def do_GET(self):
         if self.path != "/v1/models" or self.headers.get("Authorization") != "Bearer local":
@@ -255,6 +259,11 @@ def test_inconsistent_reply_stops_scoring_and_discards_file(server, scorer, inva
 
 def test_http_error_discards_even_a_complete_snapshot(server, scorer):
     server.status = 500
+    server.reply = {"error": "diagnostic" * 2048}
     with pytest.raises(ValueError, match="HTTP 500"):
         scorer.score([1], [2])
     assert not list(server.folder.iterdir())
+    server.status = 200
+    server.reply = {}
+    scores, greedy = scorer.score([1], [EOS])
+    assert greedy == EOS and scores[EOS] < 0

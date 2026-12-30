@@ -149,7 +149,9 @@ class MuseScorer:
         else:
             self._http.request("POST", path, json.dumps(body), headers)
         with self._http.getresponse() as response:
-            require(response.status == 200, f"Lightning {path} returned HTTP {response.status}")
+            if response.status != 200:
+                self._http.close()
+                raise ValueError(f"Lightning {path} returned HTTP {response.status}")
             data = json.load(response)
             require(isinstance(data, dict), "malformed Lightning response")
             return data

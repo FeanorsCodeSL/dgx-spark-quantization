@@ -230,7 +230,7 @@ def evaluate(args: argparse.Namespace) -> dict:
         def generate_until(self, requests):
             raise NotImplementedError("Generation is unsupported")
 
-    with closing(MuseScorer(url=args.url, model=args.model, exchange=args.exchange.resolve())) as scorer:
+    with closing(MuseScorer(url=args.url, model=args.model, exchange=args.exchange.absolute())) as scorer:
         raw = simple_evaluate(model=MuseLM(), tasks=[args.task], num_fewshot=0, apply_chat_template=False,
                               limit=args.limit, log_samples=True)
     return {
@@ -257,6 +257,8 @@ def main(argv: list[str] | None = None) -> int:
     try:
         if args.output.exists() or args.output.is_symlink() or not args.output.parent.is_dir():
             raise ValueError("Choose a fresh output file in an existing directory")
+        if args.exchange.is_symlink() or not args.exchange.is_dir():
+            raise ValueError("Choose a private exchange directory without a symbolic link")
         result = evaluate(args)
         payload = json.dumps(result, indent=2, allow_nan=False)
         with args.output.open("x", encoding="utf-8") as destination:
