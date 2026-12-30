@@ -1,6 +1,13 @@
 # DGX Spark Quantization
 
-[![Recipe checks](https://github.com/FeanorsCodeSL/dgx-spark-quantization/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/FeanorsCodeSL/dgx-spark-quantization/actions/workflows/checks.yml) · [Models on Hugging Face](https://huggingface.co/feanors) · [Apache 2.0 license](LICENSE)
+<a href="https://feanorscode.com/en#models"><img src="docs/images/card.png" alt="Quantization. Big AI in a third of the space." width="100%"></a>
+
+**Shrink large AI models on one DGX Spark and measure what changes.**
+
+[![Recipe checks](https://github.com/FeanorsCodeSL/dgx-spark-quantization/actions/workflows/checks.yml/badge.svg?branch=main)](https://github.com/FeanorsCodeSL/dgx-spark-quantization/actions/workflows/checks.yml)
+[![Latest release](https://img.shields.io/github/v/release/FeanorsCodeSL/dgx-spark-quantization?label=release)](https://github.com/FeanorsCodeSL/dgx-spark-quantization/releases/latest)
+[![Apache 2.0 license](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
+[![Models on Hugging Face](https://img.shields.io/badge/models-Hugging_Face-f2c04b)](https://huggingface.co/feanors)
 
 Make a smaller version of a model on a single NVIDIA DGX Spark and check how its answers compare with the original. Each model has its own conversion scripts and a report that links to the saved measurements.
 
