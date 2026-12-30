@@ -1,0 +1,12 @@
+{
+  "checker_version": "1.0.0",
+  "user_facing": true,
+  "source_areas": ["tools/**", "runs/**", "templates/**", "requirements.txt", ".gitignore"],
+  "test_roots": ["runs/nemotron-3-nano-omni-30b-a3b/recipes", "runs/qwen3.6-35b-distill/recipes"],
+  "story_citation_patterns": [],
+  "external_state": [],
+  "history_homes": ["docs/adr/**", "CHANGELOG.md", "plans/**"],
+  "generated": [],
+  "excluded": [],
+  "ticket_key_pattern": null
+}

@@ -1,162 +1,22 @@
-# qwen3.6-35b-distill — quantization run
+# Qwen3.6 35B reasoning distill
 
-**Base model**: [`lordx64/Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled`](https://huggingface.co/lordx64/Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled)
-35 B parameters / ~3 B active (top-8 of 256 experts), Qwen3.5-MoE multimodal
-architecture (`Qwen3_5MoeForConditionalGeneration`), reasoning-distilled from
-Claude 4.7 Opus.
+Use this run to choose a conversion of [lordx64/Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled](https://huggingface.co/lordx64/Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled). The [comparison](REPORT.md) covers the original BF16 model and both local recipes on one NVIDIA DGX Spark (GB10, SM121a, 128 GiB unified memory, Ubuntu 24.04 aarch64).
 
-**Hardware**: NVIDIA DGX Spark, GB10 / SM121a, Ubuntu 24.04 aarch64,
-128 GiB unified memory.
+## Identify the source
 
-**Status**: complete (full eval done 2026-04-27).
+The BF16 evaluation references snapshot `9461222ba22e5ec299004c1bef5d932cdee26152`. Check the actual revision for each build. The FP8 recipe accepts a Hub ID without a revision argument. The [card lineage](../../docs/specification/run-management/card-profiles.md#qwen-lineage) covers Qwen3.5-MoE, the Claude Opus 4.7 reasoning distill, Apache-2.0 attribution and usage checks.
 
----
+The model has about 35 billion parameters and activates about 3 billion per token. Its 40 layers mix full and linear attention. Each router selects eight of 256 experts alongside one shared expert. The source profile gives a hidden width of 2,048, expert width of 512, vocabulary of 248,320 and 262,144 positions with RoPE theta 10,000,000. The comparison tests a shorter context.
 
-## TL;DR
+## Reproduce a build
 
-| build | bits | disk | MMLU | GSM8K (strict) | ARC-C (acc_norm) | Δ MMLU vs bf16 |
-|---|---|---|---|---|---|---|
-| **bf16 baseline** | 16 | ~67 GiB | 0.8341 | 0.9447 | 0.5648 | — |
-| **FP8 W8A8 dynamic** (text-only) | 8 | ~35 GiB | 0.8332 | 0.9447 | 0.5708 | **−0.09 pp** |
-| **AWQ-INT4 GEMM** (multimodal) | 4 | ~24 GiB | 0.8068 | 0.9386 | 0.5606 | **−2.73 pp** |
+1. [Prepare the environment](../../docs/specification/engineering/README.md#conventions), review the [memory guard](../../docs/specification/runtime/memory-guard.md) and [inspect the source](../../docs/specification/quantization/inspection.md) with the [Qwen inspector](recipes/inspect_modules.py).
+2. Pick the matching command below and [verify the output](../../docs/specification/quantization/output.md). The [expert storage decision](../../docs/adr/0301-qwen-experts.md) explains the different loaders.
+3. Follow the [comparison procedure](REPORT.md#reproduce-the-comparison). For FP8 use the [recorded launch settings and image processor check](../../docs/specification/runtime/model-arguments.md) even though the build contains only text weights.
 
-FP8 is statistically indistinguishable from bf16 on this battery. AWQ-INT4
-loses ~2.7 pp on MMLU but holds GSM8K within ~1 σ and keeps the vision tower
-at fp16. Pick FP8 for headline quality, AWQ for disk + multimodal.
+| Use | Recipe and source | Model card |
+|---|---|---|
+| Text only | [Dynamic FP8](../../docs/specification/quantization/fp8-dynamic.md) · [writer](recipes/fp8_dynamic.py) | [FP8 profile](../../docs/specification/run-management/card-profiles.md#qwen-fp8-dynamic) |
+| Retain vision and multi-token prediction weights | [Data-free GEMM](../../docs/specification/quantization/awq-gemm.md) · [writer](recipes/awq_gemm.py) | [AWQ profile](../../docs/specification/run-management/card-profiles.md#qwen-awq-int4) |
 
-For full numbers, settings, and the three-way head-to-head, see
-[`REPORT.md`](./REPORT.md).
-
----
-
-## Schemes used
-
-- [**FP8 W8A8 dynamic**](../../docs/schemes/fp8-dynamic.md) — text-only build
-  (vision tower + MTP head stripped before save to fit Spark's 121 GiB
-  ceiling end-to-end). Custom in-place quantizer to dodge `llmcompressor`'s
-  expert-unfusing memory blow-up. → [`recipes/fp8_dynamic.py`](./recipes/fp8_dynamic.py)
-- [**AWQ-INT4 GEMM**](../../docs/schemes/awq-gemm.md) — data-free RTN variant.
-  Vision tower kept at fp16, layer 0 kept dense. Shard-streaming pure-Python
-  packer; bit-for-bit compatible with `QuantTrio/Qwen3.6-35B-A3B-AWQ`'s
-  layout so vLLM's `moe_wna16` kernel picks it up unchanged. →
-  [`recipes/awq_gemm.py`](./recipes/awq_gemm.py)
-
-A *calibrated* AWQ pass (real activation-aware salience over a calibration
-corpus) would likely close ~half of the −2.73 pp MMLU gap — open as a
-follow-up if needed.
-
----
-
-## What's in this run
-
-| path | content |
-|---|---|
-| [`REPORT.md`](./REPORT.md) | full quant report with bf16 / FP8 / AWQ deltas |
-| [`PLAN.md`](./PLAN.md) | historical planning blueprint (pre-execution) |
-| [`recipes/fp8_dynamic.py`](./recipes/fp8_dynamic.py) | FP8 W8A8 dynamic quantizer (with `--selftest`) |
-| [`recipes/awq_gemm.py`](./recipes/awq_gemm.py) | AWQ-INT4 GEMM data-free RTN quantizer |
-| [`recipes/inspect_modules.py`](./recipes/inspect_modules.py) | architecture-discovery helper |
-| [`results/awq_full/`](./results/awq_full/) | AWQ full-eval results JSONs + run.log |
-| [`results/fp8_full/`](./results/fp8_full/) | FP8 full-eval results JSONs + run.log |
-| [`results/bf16_full/`](./results/bf16_full/) | bf16 baseline results JSONs + run.log |
-
-The two artifact directories (with the actual safetensors shards) live
-under [`artifacts/`](../../artifacts/) and are gitignored — they're for
-upload to Hugging Face per
-[`HUGGINGFACE_PUBLISHING.md`](../../HUGGINGFACE_PUBLISHING.md). The
-canonical model-card sources for each artifact are also tracked here in
-this run dir as `HF_PREVIEW_FP8.md` and `HF_PREVIEW_AWQ.md`.
-
-```
-artifacts/
-├── Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-FP8-Dynamic/    ~35 GiB FP8 artifact (gitignored)
-└── Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-AWQ-INT4/       ~24 GiB AWQ artifact (gitignored)
-```
-
----
-
-## Reproducing
-
-### Quantize (FP8)
-
-```bash
-export MODEL_ID="lordx64/Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled"
-# HF_CACHE is optional — defaults to ~/.cache/huggingface. Override only if
-# you want a project-local cache (e.g. on shared boxes).
-# export HF_HOME="$PWD/hf-cache"
-export SAVE_DIR="$PWD/artifacts/Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-FP8-Dynamic"
-
-tools/run_under_memcap.sh python runs/qwen3.6-35b-distill/recipes/fp8_dynamic.py
-```
-
-Wall-clock: ~30–60 min on Spark. Peak RSS: ~92 GiB. Aborts cleanly above
-105 GiB before the kernel SIGKILLs the scope.
-
-Sanity check (synthetic tensors, no model load):
-
-```bash
-python runs/qwen3.6-35b-distill/recipes/fp8_dynamic.py --selftest
-```
-
-### Quantize (AWQ)
-
-```bash
-# Adjust SRC_DIR to wherever your local snapshot lives. With a default HF
-# cache, that's ~/.cache/huggingface/hub/models--lordx64--<...>/snapshots/<sha>
-export SRC_DIR="<path-to-bf16-snapshot>"
-export DST_DIR="$PWD/artifacts/Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-AWQ-INT4"
-
-python runs/qwen3.6-35b-distill/recipes/awq_gemm.py
-```
-
-Wall-clock: ~10–20 min. Host RAM peak: ~24 GiB.
-
-### Serve
-
-```bash
-# FP8
-tools/serve_vllm_docker.sh "$PWD/artifacts/Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-FP8-Dynamic" \
-  --quantization compressed-tensors \
-  --kv-cache-dtype fp8_e4m3 --enforce-eager \
-  --max-model-len 4096 --gpu-memory-utilization 0.85 \
-  --served-model-name qwen3.6-fp8 --reasoning-parser qwen3
-
-# AWQ
-tools/serve_vllm_docker.sh "$PWD/artifacts/Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-AWQ-INT4" \
-  --kv-cache-dtype fp8_e4m3 \
-  --max-model-len 4096 --gpu-memory-utilization 0.85 \
-  --served-model-name qwen3.6-awq-smoke --reasoning-parser qwen3
-
-# bf16 baseline (tighter memory; matched KV-cache dtype for parity)
-tools/serve_vllm_docker.sh "$MODEL_ID" \
-  --kv-cache-dtype fp8_e4m3 \
-  --max-model-len 4096 --gpu-memory-utilization 0.7 \
-  --served-model-name qwen3.6-bf16 --reasoning-parser qwen3
-```
-
-### Eval
-
-```bash
-tools/run_eval_full.sh qwen3.6-fp8 \
-  "$PWD/artifacts/Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-FP8-Dynamic" \
-  "$PWD/runs/qwen3.6-35b-distill/results/fp8_full"
-
-tools/run_eval_full.sh qwen3.6-awq-smoke \
-  "$PWD/artifacts/Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-AWQ-INT4" \
-  "$PWD/runs/qwen3.6-35b-distill/results/awq_full"
-
-tools/run_eval_full.sh qwen3.6-bf16 \
-  "$PWD/<bf16-snapshot-dir>" \
-  "$PWD/runs/qwen3.6-35b-distill/results/bf16_full"
-```
-
-Each run takes ~1.5–3 hours on Spark at `num_concurrent=4`.
-
----
-
-## Publishing
-
-The artifact dirs each already carry a populated HF model card with the
-right YAML frontmatter (`base_model`, `base_model_relation: quantized`,
-`quantized_by`). Follow [`HUGGINGFACE_PUBLISHING.md`](../../HUGGINGFACE_PUBLISHING.md)
-for the upload pipeline.
+[Saved measurements](results/) · [All models](../../README.md#choose-a-model)

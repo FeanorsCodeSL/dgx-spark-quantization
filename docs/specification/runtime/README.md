@@ -1,0 +1,58 @@
+# Runtime
+[System specification](../README.md)
+
+Read this guide before you run a memory-intensive command or start a model server. See the [glossary](../../../GLOSSARY.md) for terms and [Architectural decisions](#architectural-decisions) for the choices behind the wrappers.
+
+## What it owns
+
+Runtime owns the process limits and container launch settings in [tools](../../../tools/). [Quantization](../quantization/README.md) selects the weights and writes the artifact. [Evaluation](../evaluation/README.md) tests the running server and records results.
+
+## How it behaves
+
+1. Put the inspection or conversion command behind the [memory guard](memory-guard.md). Verify the limits inside the scope before loading weights.
+2. Select the matching [model arguments](model-arguments.md) and follow the [serving procedure](serving.md) for one build at a time. Check its identity and visible answers before benchmarking.
+
+## Where to change it
+
+| Change | Start in |
+|---|---|
+| Scope selection and resource limits | [Guard](../../../tools/run_under_memcap.sh) |
+| Image, project mount, caches and vLLM arguments | [Launcher](../../../tools/serve_vllm_docker.sh) |
+
+## Source and verification
+
+| Behavior | Implementation | Tests |
+|---|---|---|
+| [Guarded process](memory-guard.md) | `tools/run_under_memcap.sh` | [Memory guard contract](stories/memory-guard.md#test-contract) |
+| [Foreground service](serving.md) | `tools/serve_vllm_docker.sh` | [Serving contract](stories/serving.md#test-contract) |
+
+## Outcomes to preserve
+
+| Outcome | How to check it | Proving test |
+|---|---|---|
+| Neither wrapper starts work with no arguments | Check usage and exit status in the [playbook](../../agents/verify.md#fast-per-ticket--per-bug-live-checks). | Missing arguments |
+| A missing launcher blocks the guarded command | [Pass a harmless command](memory-guard.md#check-refusal) on a host without systemd-run. | Missing systemd-run |
+| A guarded process sees all four requested limits | [Read the live scope](memory-guard.md#check-the-scope) from inside the command. | Scope limits |
+| The expected service answers on loopback and stops after the check | Follow [setup and teardown](../../agents/verify.md#prerequisites-and-environment-setupteardown) and [check the replies](../../agents/verify.md#fast-per-ticket--per-bug-live-checks). | Served identity, four prompts and teardown |
+
+## Surface
+
+| Entry point | Authorization | Side effects | Response |
+|---|---|---|---|
+| `bash tools/run_under_memcap.sh <command> [args...]` | Permission to create a user scope or to run the command via `sudo`. Get explicit approval for full conversion. | Requests a transient scope and runs the supplied command with its own side effects. | Usage on stderr and exit 2 without a command. Exit 1 without `systemd-run`. Otherwise the selected launcher takes over. |
+| `bash tools/serve_vllm_docker.sh <model-path-or-hf-id> [vllm args...]` | Authorized Docker and GPU access on an idle host. Review image and model code first. | Shares host networking, IPC and all GPUs, mounts the project writable, can download files and starts a listener. | Usage on stderr and exit 2 without a model argument. Otherwise Docker runs in the foreground and determines the exit status. |
+
+## Architectural decisions
+
+- [Limit memory inside a systemd scope](../../adr/0400-process-limits.md)
+- [Choose the scope manager before launch](../../adr/0401-scope-manager.md)
+- [Pin the serving image for Nemotron](../../adr/0402-serving-image.md)
+- [Share host resources and the project tree](../../adr/0403-container-access.md)
+- [Allow model code at startup](../../adr/0404-model-code.md)
+- [Check service identity before evaluation](../../adr/0405-served-identity.md)
+
+## Topics
+
+- [Memory guard](memory-guard.md) covers scope selection, limits and failure checks.
+- [Serving](serving.md) covers startup, validation and shutdown.
+- [Model arguments](model-arguments.md) pairs each model with its launcher options and loader checks.
