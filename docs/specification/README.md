@@ -11,7 +11,11 @@ Follow a model from its source weights to a measured comparison. Use the [glossa
 3. Review the [memory guard](runtime/memory-guard.md) before inspecting or converting large models.
 4. Use [Quantization](quantization/README.md) to inspect the model, select a recipe and write the checkpoint.
 
-### Compare and prepare a release
+### Compare Muse on one GPU
+
+Start with the [Muse run](../../runs/muse-glimmer-1.5-30b/README.md). [Check the original and choose a FITQ build](quantization/fitq-muse.md), [probe Lightning](runtime/fitq-muse.md) and [compare generated answers](evaluation/fitq-muse.md). Review the [measurements and hardware limits](../../runs/muse-glimmer-1.5-30b/REPORT.md) before drafting the local card.
+
+### Compare vLLM builds and prepare a release
 
 1. [Select the loader settings](runtime/model-arguments.md) and [start the service](runtime/serving.md).
 2. [Check identity and visible answers](evaluation/text.md). For Nemotron, [check media](evaluation/media.md) separately.
@@ -25,7 +29,7 @@ Follow a model from its source weights to a measured comparison. Use the [glossa
 | [Engineering](engineering/README.md) | Repository conventions, dependency setup, checks and review triggers |
 | [Run management](run-management/README.md) | Starting a run, artifact placement, model cards and manual release preparation |
 | [Quantization](quantization/README.md) | Inspecting models, tensor selection, calibration, packing, serialization and recovery |
-| [Runtime](runtime/README.md) | Enforcing process limits and starting the serving container |
+| [Runtime](runtime/README.md) | Enforcing process limits, starting the vLLM container and launching Lightning |
 | [Evaluation](evaluation/README.md) | Text and media probes, benchmark execution, baseline comparisons and retained evidence |
 
 ## Maps

@@ -1,0 +1,7 @@
+# Compare generated Muse answers on a frozen pilot
+
+The [full driver](../../tools/run_eval_full.sh) uses raw continuation likelihoods for multiple choice. The [lm-eval client](https://github.com/EleutherAI/lm-evaluation-harness/blob/v0.4.11/lm_eval/models/openai_completions.py#L89-L116) needs echoed prompt probabilities. Lightning's [request](https://github.com/pora1245/hdlab-Lightning/blob/462ced3b446cc386b26f880643f13de838701a8a/crates/hdlab-serve/src/request.rs#L14-L70) lacks `echo` and its [response](https://github.com/pora1245/hdlab-Lightning/blob/462ced3b446cc386b26f880643f13de838701a8a/crates/hdlab-serve/src/response.rs#L147-L193) reports generated tokens. A successful response leaves the required scores unavailable.
+
+Use generated visible answers on all three Muse tasks. Freeze a small balanced sample before collecting replies to bound inference cost and avoid adapting the sample to either build. Disable drafting to isolate the target model. Reject unmatched runs and preserve malformed or truncated answers as failures to avoid selection bias. Resample pairs within tasks to preserve shared question difficulty and equal task weights. Keep the pilot distinct from full benchmark results.
+
+Governs [Evaluation](../specification/evaluation/README.md), the [Muse pilot](../specification/evaluation/fitq-muse.md) and its [command](../../runs/muse-glimmer-1.5-30b/recipes/muse_eval.py).

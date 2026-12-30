@@ -169,9 +169,35 @@ Link the [Nemotron report](../../../runs/nemotron-3-nano-omni-30b-a3b/REPORT.md)
 }
 ```
 
+## Muse Glimmer 1.5 30B FITQ
+
+Use this profile for [local preparation only](../../../runs/muse-glimmer-1.5-30b/README.md#local-card). Cite [Meta’s original model, assistant and usage policy](../../../runs/muse-glimmer-1.5-30b/README.md#identify-the-source), the [conversion recipe](../quantization/fitq-muse.md), the [Lightning runtime](../runtime/fitq-muse.md) and the [report](../../../runs/muse-glimmer-1.5-30b/REPORT.md).
+
+```yaml
+---
+license: apache-2.0
+pipeline_tag: text-generation
+tags:
+- muse-glimmer
+- fitq
+- quantization
+- text-only
+base_model: meta-models/Muse-Glimmer-1.5-30B
+base_model_relation: quantized
+quantized_by: feanors
+inference: false
+---
+```
+
+Credit Meta for the model and optional assistant, Morrowmake for FITQ, HDLab for Lightning and FeanorsCode for the run recipe. Cite the [pilot datasets and scorer](../evaluation/fitq-muse.md#scoring-environment) separately from the [benchmark harness](../evaluation/fitq-muse.md#score-multiple-choice) and [desktop speed test](../../../runs/muse-glimmer-1.5-30b/REPORT.md#single-request-speed).
+
+1. Keep [one runnable build per artifact](../../adr/0203-model-package.md). Stage the tuned text model (`healed`) at the package root with its manifest, tokenizer, configuration, index and shards. Keep the raw build separate. Describe the compatible FITQ 2.0 loader and the omission of vision in the card body.
+2. If included, place the dependent DFlash2 accelerator in `dflash2/`. Require the [exact target and assistant digests](../../../runs/muse-glimmer-1.5-30b/README.md#compare-on-windows). Compare each component with its own verified file inventory, license, notices and usage policy. Preserve the required attribution and terms for each.
+3. Record the [FITQ commit, budget and each component’s source revision, directory size and weight digest](../../../runs/muse-glimmer-1.5-30b/results/build.json). Distinguish the Spark and RTX 5090 settings for embeddings, cache, context and memory. Include the [evidence limits](../../../runs/muse-glimmer-1.5-30b/REPORT.md#interpretation). Stop on any missing proof in the [card review](model-card.md).
+
 ## Limits
 
-Credit [FeanorsCode](https://feanorscode.com) for quantization and [FeanorsCodeSL/dgx-spark-quantization](https://github.com/FeanorsCodeSL/dgx-spark-quantization) for the [Apache-2.0 code](../../../LICENSE). Distinguish the code license from weight terms. Credit [vLLM](https://github.com/vllm-project/vllm), [eugr's DGX Spark image](https://github.com/eugr/spark-vllm-docker), [EleutherAI's evaluation harness](https://github.com/EleutherAI/lm-evaluation-harness), [Hugging Face](https://huggingface.co) for Transformers, safetensors and the Hub, and [PyTorch](https://pytorch.org) for tensor operations. Identify the NVIDIA DGX Spark hardware without implying NVIDIA affiliation.
+Credit [FeanorsCode](https://feanorscode.com) for quantization and [FeanorsCodeSL/dgx-spark-quantization](https://github.com/FeanorsCodeSL/dgx-spark-quantization) for the [Apache-2.0 code](../../../LICENSE). Distinguish the code license from weight terms. For Qwen and Nemotron credit [vLLM](https://github.com/vllm-project/vllm), [eugr's DGX Spark image](https://github.com/eugr/spark-vllm-docker) and [EleutherAI's evaluation harness](https://github.com/EleutherAI/lm-evaluation-harness). Credit [Hugging Face](https://huggingface.co) for Transformers, safetensors and the Hub, and [PyTorch](https://pytorch.org) for tensor operations. Identify the NVIDIA DGX Spark hardware without implying NVIDIA affiliation.
 
 The Qwen cards list Apache-2.0 for the vLLM and Hugging Face tools, MIT for AutoAWQ, the container project and evaluation harness, and BSD-3-Clause for PyTorch. Verify component licenses for the actual files included. Avoid patent assurances or production guarantees.
 

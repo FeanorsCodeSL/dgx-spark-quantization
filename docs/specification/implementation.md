@@ -10,6 +10,26 @@ Use this map to find the owner of a file or directory. Directory rows cover that
 | `docs/knowledge-base.json` | [Engineering](engineering/README.md) |
 | `requirements.txt` | [Engineering](engineering/README.md) |
 | `runs` | [Run management](run-management/README.md) |
+| `runs/muse-glimmer-1.5-30b` | [Run management](run-management/README.md) |
+| `runs/muse-glimmer-1.5-30b/README.md` | [Run management](run-management/README.md) |
+| `runs/muse-glimmer-1.5-30b/REPORT.md` | [Evaluation](evaluation/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes` | [Quantization](quantization/README.md), [Runtime](runtime/README.md), [Evaluation](evaluation/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes/muse_build.py` | [Quantization](quantization/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes/muse_parity.py` | [Quantization](quantization/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes/muse_source.json` | [Quantization](quantization/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes/test_muse_build.py` | [Quantization](quantization/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes/test_muse_parity.py` | [Quantization](quantization/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes/muse_serve.py` | [Runtime](runtime/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes/test_muse_serve.py` | [Runtime](runtime/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes/muse_score_runtime.py` | [Runtime](runtime/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes/test_muse_score_runtime.py` | [Runtime](runtime/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes/muse_probe.py` | [Evaluation](evaluation/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes/test_muse_probe.py` | [Evaluation](evaluation/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes/muse_eval.py` | [Evaluation](evaluation/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes/test_muse_eval.py` | [Evaluation](evaluation/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes/muse_likelihood.py` | [Evaluation](evaluation/README.md) |
+| `runs/muse-glimmer-1.5-30b/recipes/test_muse_likelihood.py` | [Evaluation](evaluation/README.md) |
+| `runs/muse-glimmer-1.5-30b/results/**` | [Evaluation](evaluation/README.md) |
 | `runs/nemotron-3-nano-omni-30b-a3b` | [Run management](run-management/README.md) |
 | `runs/nemotron-3-nano-omni-30b-a3b/README.md` | [Run management](run-management/README.md) |
 | `runs/nemotron-3-nano-omni-30b-a3b/REPORT.md` | [Evaluation](evaluation/README.md) |
