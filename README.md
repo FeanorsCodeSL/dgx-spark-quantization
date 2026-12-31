@@ -43,7 +43,7 @@ Each row goes from the original 16-bit model to the smaller build. MMLU is a gen
 
 Use the command for your build. [Nemotron AWQ](docs/specification/quantization/awq-compressed-tensors.md) and [Qwen AWQ](docs/specification/quantization/awq-gemm.md) each need an explicit local source and destination. [Qwen FP8](docs/specification/quantization/fp8-dynamic.md) takes a model ID and cache location.
 
-For [Holo4-27B](runs/holo4-27b/README.md), see how to compare three existing model files on an RTX 5090. The [pilot methods](runs/holo4-27b/REPORT.md) cover simulated business tasks and an offline Ubuntu desktop. They include no scores.
+The [Holo4-27B pilot results](runs/holo4-27b/REPORT.md) compare [three existing model files](runs/holo4-27b/README.md) on an RTX 5090. See which simulated business tasks and offline Ubuntu settings each pack completed.
 
 ## Map
 

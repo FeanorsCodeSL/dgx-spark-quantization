@@ -9,7 +9,7 @@ Evaluation owns the text and media probes, the full benchmark driver, the eviden
 
 ## How it behaves
 
-For Holo4-27B, match the [pack identities and runtime](../../../runs/holo4-27b/README.md) and apply the [paired scoring rules](../../../runs/holo4-27b/REPORT.md#paired-scoring-and-limits) within each pilot. This repository provides the protocol only.
+For Holo4-27B, match the [pack identities and runtime](../../../runs/holo4-27b/README.md) and apply the [paired scoring rules](../../../runs/holo4-27b/REPORT.md#paired-scoring-and-limits) within each pilot. Check the [pilot results](../../../runs/holo4-27b/REPORT.md) against the [numeric summaries](../../../runs/holo4-27b/results/pilot.json).
 
 For the full DGX Spark comparisons, follow these steps.
 
