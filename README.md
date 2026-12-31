@@ -9,7 +9,7 @@
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
 [![Models on Hugging Face](https://img.shields.io/badge/models-Hugging_Face-f2c04b)](https://huggingface.co/feanors)
 
-Make a smaller version of a model on a single NVIDIA DGX Spark and check how its answers compare with the original. Each model has its own conversion scripts and a report that links to the saved measurements.
+Make a smaller version of a model on a single NVIDIA DGX Spark and check how its answers compare with the original. The Nemotron and Qwen reports link to the saved measurements.
 
 ## Results
 
@@ -42,6 +42,8 @@ Each row goes from the original 16-bit model to the smaller build. MMLU is a gen
 | [Qwen3.6 35B reasoning distill](runs/qwen3.6-35b-distill/README.md) | Choose dynamic FP8 for text or 4-bit AWQ-GEMM to retain the vision weights. | [Compare Qwen builds](runs/qwen3.6-35b-distill/REPORT.md) |
 
 Use the command for your build. [Nemotron AWQ](docs/specification/quantization/awq-compressed-tensors.md) and [Qwen AWQ](docs/specification/quantization/awq-gemm.md) each need an explicit local source and destination. [Qwen FP8](docs/specification/quantization/fp8-dynamic.md) takes a model ID and cache location.
+
+For [Holo4-27B](runs/holo4-27b/README.md), see how to compare three existing model files on an RTX 5090. The [pilot methods](runs/holo4-27b/REPORT.md) cover simulated business tasks and an offline Ubuntu desktop. They include no scores.
 
 ## Map
 

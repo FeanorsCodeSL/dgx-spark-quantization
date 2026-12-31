@@ -16,10 +16,12 @@ Use this contract to check which model a score belongs to and whether the compar
 
 #### EVAL-02 — Trace each difference to a measurement
 
-**Story.** As a model reviewer, I want to compare complete results with the original model, so that I can judge which scores change.
+**Story.** As a model reviewer, I want to know which model serves as the reference and which tasks count, so that I can tell what a difference means.
 
-- **AC1:** Given a completed run in a fresh directory, when I review its output, then I can check the model, task status and item count for each of the three tasks.
-- **AC2:** Given matching baseline and build runs, when I compare their scores, then I can tell which scores rise or fall and see each score's uncertainty.
+- **AC1:** Given a full text benchmark in a fresh directory, when I review its output, then I can check the model, task status and item count for each of the three tasks.
+- **AC2:** Given matching full text benchmarks for the baseline and build, when I compare their scores, then I can tell which scores rise or fall and see each score's uncertainty.
+- **AC3:** Given the Holo4-27B methods, when I review either pilot, then I can identify the model files, reference, tasks, changes to the benchmark and limits on what I can conclude.
+- **AC4:** Given a Holo4-27B task, when I compare a candidate's outcome with stock, then I can tell who wins, when a mistake counts and when missing evidence prevents a comparison.
 
 ## Test contract
 
@@ -29,5 +31,7 @@ Use this contract to check which model a score belongs to and whether the compar
 | EVAL-01 | AC2 | Driver usage. Run `bash tools/run_eval_full.sh` and require usage on stderr and exit 2. |
 | EVAL-02 | AC1 | Full result review. Run the [full check](../../../agents/verify.md#human-gated-full-sweeps) and [validate](../results.md) all three task codes, fresh JSON files, names and effective counts. |
 | EVAL-02 | AC2 | Baseline arithmetic. Follow the [comparison procedure](../results.md) for all five metrics using the [Qwen](../../../../runs/qwen3.6-35b-distill/REPORT.md) and [Nemotron](../../../../runs/nemotron-3-nano-omni-30b-a3b/REPORT.md) evidence. |
+| EVAL-02 | AC3 | Pilot scope. From [Evaluation](../README.md), locate the pack hashes, runtime and reference. List each suite's task IDs, adaptations and limits on inference. |
+| EVAL-02 | AC4 | Pilot scoring. Apply the [paired rules](../../../../runs/holo4-27b/REPORT.md#paired-scoring-and-limits) to a stock miss and a candidate pass. Require a win with the full denominator. Remove the stock attempt and require an incomplete comparison. |
 
-These are manual checks. Saved scores cover arithmetic only. A matching name cannot prove the identity of the underlying weights.
+These are manual checks. Saved scores cover arithmetic only. A matching name cannot prove the identity of the underlying weights. The pilot checks assess the documentation only.

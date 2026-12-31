@@ -10,6 +10,9 @@ Use this map to find the owner of a file or directory. Directory rows cover that
 | `docs/knowledge-base.json` | [Engineering](engineering/README.md) |
 | `requirements.txt` | [Engineering](engineering/README.md) |
 | `runs` | [Run management](run-management/README.md) |
+| `runs/holo4-27b` | [Run management](run-management/README.md) |
+| `runs/holo4-27b/README.md` | [Run management](run-management/README.md) |
+| `runs/holo4-27b/REPORT.md` | [Evaluation](evaluation/README.md) |
 | `runs/nemotron-3-nano-omni-30b-a3b` | [Run management](run-management/README.md) |
 | `runs/nemotron-3-nano-omni-30b-a3b/README.md` | [Run management](run-management/README.md) |
 | `runs/nemotron-3-nano-omni-30b-a3b/REPORT.md` | [Evaluation](evaluation/README.md) |

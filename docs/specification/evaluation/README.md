@@ -5,9 +5,13 @@ Use this guide to check a served model or compare builds against a baseline. See
 
 ## What it owns
 
-Evaluation owns the text and media probes, the full benchmark driver, the evidence under `runs/*/results/` and the comparisons in the [Nemotron](../../../runs/nemotron-3-nano-omni-30b-a3b/REPORT.md) and [Qwen](../../../runs/qwen3.6-35b-distill/REPORT.md) reports. [Runtime](../runtime/README.md) starts and stops the server.
+Evaluation owns the text and media probes, the full benchmark driver, the evidence under `runs/*/results/` and the comparisons in the [Nemotron](../../../runs/nemotron-3-nano-omni-30b-a3b/REPORT.md) and [Qwen](../../../runs/qwen3.6-35b-distill/REPORT.md) reports. [Runtime](../runtime/README.md) starts and stops the server. Evaluation also documents the separate [Holo4-27B pilot methods](../../../runs/holo4-27b/REPORT.md).
 
 ## How it behaves
+
+For Holo4-27B, match the [pack identities and runtime](../../../runs/holo4-27b/README.md) and apply the [paired scoring rules](../../../runs/holo4-27b/REPORT.md#paired-scoring-and-limits) within each pilot. This repository provides the protocol only.
+
+For the full DGX Spark comparisons, follow these steps.
 
 1. Confirm which model answers. Review [text replies](text.md) and, for a multimodal build, [individual media results](media.md) before relying on a pass count.
 2. Run the [benchmark driver](benchmark.md) for each build and its own BF16 baseline.
@@ -38,6 +42,7 @@ Evaluation owns the text and media probes, the full benchmark driver, the eviden
 | A failed modality stays identifiable. | Inspect the [record for each input](media.md). | [Media verdict review](stories/media.md#test-contract) |
 | A different first model blocks scoring. | Try an incorrect name against a known endpoint. | [Identity rejection](stories/benchmark.md#test-contract) |
 | The comparison includes complete, attributable scores. | Match fresh files and counts to the [task log](results.md). | [Full result review](stories/benchmark.md#test-contract) |
+| Readers can distinguish a Holo4-27B miss from incomplete evidence. | Check the case list and the rule for missing attempts. | [Pilot scope and scoring](stories/benchmark.md#test-contract) |
 
 ## Surface
 

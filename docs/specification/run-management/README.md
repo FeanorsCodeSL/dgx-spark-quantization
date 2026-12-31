@@ -9,14 +9,14 @@ This capability owns run templates, model indexes, artifact layout and manual pu
 
 ## How it behaves
 
-[Create a run](start-run.md) once per base model. Each recipe produces a [separate artifact](artifacts.md). Check its [card](model-card.md) against the [build profile](card-profiles.md) before considering [publication](publication.md).
+[Create a run](start-run.md) once per base model. Each recipe produces a [separate artifact](artifacts.md). Check its [card](model-card.md) against the [build profile](card-profiles.md) before considering [publication](publication.md). The [Holo4-27B index](../../../runs/holo4-27b/README.md) identifies existing files for a comparison only.
 
 ## Where to change it
 
 | Change | Start in |
 |---|---|
 | New run defaults | [Index](../../../templates/run/README.md) and [report](../../../templates/run/REPORT.md) |
-| Model details | [Qwen](../../../runs/qwen3.6-35b-distill/README.md) or [Nemotron](../../../runs/nemotron-3-nano-omni-30b-a3b/README.md) |
+| Model details | [Qwen](../../../runs/qwen3.6-35b-distill/README.md), [Nemotron](../../../runs/nemotron-3-nano-omni-30b-a3b/README.md) or [Holo4-27B](../../../runs/holo4-27b/README.md) |
 | Output placement | [Artifact guide](../../../artifacts/README.md) and [ignore rules](../../../.gitignore) |
 | Release requirements | [Card checks](model-card.md) and [profiles](card-profiles.md) |
 
