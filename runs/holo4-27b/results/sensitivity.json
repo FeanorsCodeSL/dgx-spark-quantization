@@ -1,0 +1,390 @@
+{
+ "probe_sequences": 16,
+ "assistant_positions": 6103,
+ "layers": [
+  {
+   "layer": 0,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.056804257, "vision": 0.00068775, "controls": 0.112099995, "text": 0.00085252},
+   "fp8": {"all": 0.055508361, "vision": 0.000599217, "controls": 0.109636427, "text": 0.000709895}
+  },
+  {
+   "layer": 1,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.039835602, "vision": 0.00066318, "controls": 0.078436795, "text": 0.000774268},
+   "fp8": {"all": 0.044726262, "vision": 0.000801224, "controls": 0.088157733, "text": 0.000588612}
+  },
+  {
+   "layer": 2,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.047374539, "vision": 0.000803521, "controls": 0.09339218, "text": 0.000647105},
+   "fp8": {"all": 0.07344504, "vision": 0.000655758, "controls": 0.145197737, "text": 0.000805144}
+  },
+  {
+   "layer": 3,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.055557601, "vision": 0.000736435, "controls": 0.109641415, "text": 0.000749486},
+   "fp8": {"all": 0.043706786, "vision": 0.000665934, "controls": 0.086171127, "text": 0.000670689}
+  },
+  {
+   "layer": 4,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.050234929, "vision": 0.000606379, "controls": 0.099115971, "text": 0.000801729},
+   "fp8": {"all": 0.030408676, "vision": 0.000602592, "controls": 0.059760243, "text": 0.000732708}
+  },
+  {
+   "layer": 5,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.045782358, "vision": 0.000749791, "controls": 0.09027894, "text": 0.000600583},
+   "fp8": {"all": 0.03354988, "vision": 0.000579774, "controls": 0.066073092, "text": 0.00059552}
+  },
+  {
+   "layer": 6,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.061469371, "vision": 0.000703339, "controls": 0.121291685, "text": 0.001007813},
+   "fp8": {"all": 0.07111243, "vision": 0.000585901, "controls": 0.140664363, "text": 0.000662354}
+  },
+  {
+   "layer": 7,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.070581389, "vision": 0.000578687, "controls": 0.139588249, "text": 0.000719926},
+   "fp8": {"all": 0.080559605, "vision": 0.000679223, "controls": 0.159385669, "text": 0.000652163}
+  },
+  {
+   "layer": 8,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.05039404, "vision": 0.00059227, "controls": 0.099442968, "text": 0.000794551},
+   "fp8": {"all": 0.052537658, "vision": 0.000549212, "controls": 0.103789882, "text": 0.000646411}
+  },
+  {
+   "layer": 9,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.063575783, "vision": 0.000667537, "controls": 0.125574737, "text": 0.000827437},
+   "fp8": {"all": 0.044350471, "vision": 0.000520012, "controls": 0.087580644, "text": 0.000555138}
+  },
+  {
+   "layer": 10,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.056524593, "vision": 0.000582108, "controls": 0.11160147, "text": 0.000855076},
+   "fp8": {"all": 0.048574746, "vision": 0.000663223, "controls": 0.095780223, "text": 0.000816024}
+  },
+  {
+   "layer": 11,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.056057227, "vision": 0.000660873, "controls": 0.110657431, "text": 0.000791212},
+   "fp8": {"all": 0.033209614, "vision": 0.000587775, "controls": 0.065401365, "text": 0.000575629}
+  },
+  {
+   "layer": 12,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.07020557, "vision": 0.000675334, "controls": 0.138783761, "text": 0.000730556},
+   "fp8": {"all": 0.01896982, "vision": 0.00057066, "controls": 0.037119716, "text": 0.000579155}
+  },
+  {
+   "layer": 13,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.03761861, "vision": 0.000727451, "controls": 0.073707189, "text": 0.001439168},
+   "fp8": {"all": 0.024872917, "vision": 0.000567907, "controls": 0.048810817, "text": 0.000665933}
+  },
+  {
+   "layer": 14,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.072255275, "vision": 0.000763718, "controls": 0.142711198, "text": 0.000950659},
+   "fp8": {"all": 0.015663229, "vision": 0.000590319, "controls": 0.030466875, "text": 0.000746545}
+  },
+  {
+   "layer": 15,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.051618728, "vision": 0.000627768, "controls": 0.101847054, "text": 0.000816103},
+   "fp8": {"all": 0.044210239, "vision": 0.000538124, "controls": 0.087212054, "text": 0.000738725}
+  },
+  {
+   "layer": 16,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.073478479, "vision": 0.000648866, "controls": 0.145067033, "text": 0.001266132},
+   "fp8": {"all": 0.0384713, "vision": 0.000636657, "controls": 0.07567453, "text": 0.000926786}
+  },
+  {
+   "layer": 17,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.101701364, "vision": 0.000682287, "controls": 0.201252021, "text": 0.000958017},
+   "fp8": {"all": 0.027591695, "vision": 0.000635084, "controls": 0.054190869, "text": 0.000629726}
+  },
+  {
+   "layer": 18,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.078649814, "vision": 0.000788451, "controls": 0.155410863, "text": 0.000928743},
+   "fp8": {"all": 0.02518319, "vision": 0.000603618, "controls": 0.049412585, "text": 0.000654387}
+  },
+  {
+   "layer": 19,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.055157377, "vision": 0.000649031, "controls": 0.108823401, "text": 0.00091249},
+   "fp8": {"all": 0.03510152, "vision": 0.00060236, "controls": 0.069008131, "text": 0.000905455}
+  },
+  {
+   "layer": 20,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.089265872, "vision": 0.000865849, "controls": 0.176509717, "text": 0.000811613},
+   "fp8": {"all": 0.030679684, "vision": 0.000552693, "controls": 0.060358925, "text": 0.000657457}
+  },
+  {
+   "layer": 21,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.115693099, "vision": 0.000801306, "controls": 0.229044219, "text": 0.000818024},
+   "fp8": {"all": 0.028358794, "vision": 0.000662491, "controls": 0.055711427, "text": 0.000602901}
+  },
+  {
+   "layer": 22,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.075831967, "vision": 0.00078155, "controls": 0.149766286, "text": 0.001044122},
+   "fp8": {"all": 0.029161117, "vision": 0.000521829, "controls": 0.057383283, "text": 0.000601881}
+  },
+  {
+   "layer": 23,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.079482437, "vision": 0.000772979, "controls": 0.156982769, "text": 0.001136944},
+   "fp8": {"all": 0.03820536, "vision": 0.000601229, "controls": 0.075273455, "text": 0.000679597}
+  },
+  {
+   "layer": 24,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.078799709, "vision": 0.000834029, "controls": 0.155454265, "text": 0.001454775},
+   "fp8": {"all": 0.029449352, "vision": 0.000634749, "controls": 0.057899444, "text": 0.000588731}
+  },
+  {
+   "layer": 25,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.064698992, "vision": 0.000933316, "controls": 0.127429251, "text": 0.001356324},
+   "fp8": {"all": 0.015259978, "vision": 0.000610162, "controls": 0.02969283, "text": 0.000659357}
+  },
+  {
+   "layer": 26,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.07945265, "vision": 0.001056943, "controls": 0.156743324, "text": 0.001191698},
+   "fp8": {"all": 0.031140117, "vision": 0.00048182, "controls": 0.061330616, "text": 0.000616312}
+  },
+  {
+   "layer": 27,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.09390417, "vision": 0.001335578, "controls": 0.185291977, "text": 0.001210156},
+   "fp8": {"all": 0.017816883, "vision": 0.000568238, "controls": 0.03484384, "text": 0.000548695}
+  },
+  {
+   "layer": 28,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.073688462, "vision": 0.001271057, "controls": 0.145079003, "text": 0.001409527},
+   "fp8": {"all": 0.017073432, "vision": 0.000566078, "controls": 0.03330929, "text": 0.000683502}
+  },
+  {
+   "layer": 29,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.065124005, "vision": 0.000964341, "controls": 0.128129822, "text": 0.001646994},
+   "fp8": {"all": 0.014989262, "vision": 0.000555738, "controls": 0.029207648, "text": 0.000607365}
+  },
+  {
+   "layer": 30,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.039540921, "vision": 0.001879969, "controls": 0.07700992, "text": 0.001167184},
+   "fp8": {"all": 0.010471404, "vision": 0.000575368, "controls": 0.020168445, "text": 0.000728897}
+  },
+  {
+   "layer": 31,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.090353519, "vision": 0.001554697, "controls": 0.177822989, "text": 0.001885554},
+   "fp8": {"all": 0.010920789, "vision": 0.000504964, "controls": 0.021160999, "text": 0.000588936}
+  },
+  {
+   "layer": 32,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.060349698, "vision": 0.001575182, "controls": 0.118502397, "text": 0.001202115},
+   "fp8": {"all": 0.010193077, "vision": 0.000549087, "controls": 0.019704254, "text": 0.000558496}
+  },
+  {
+   "layer": 33,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.058300018, "vision": 0.001572867, "controls": 0.113962335, "text": 0.002278887},
+   "fp8": {"all": 0.011764417, "vision": 0.000544681, "controls": 0.022755719, "text": 0.000725221}
+  },
+  {
+   "layer": 34,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.058507442, "vision": 0.002581377, "controls": 0.11399585, "text": 0.001873024},
+   "fp8": {"all": 0.011707128, "vision": 0.000550149, "controls": 0.022668382, "text": 0.000657568}
+  },
+  {
+   "layer": 35,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.04345585, "vision": 0.002932564, "controls": 0.083824384, "text": 0.002046786},
+   "fp8": {"all": 0.008516911, "vision": 0.000555944, "controls": 0.016365603, "text": 0.000569768}
+  },
+  {
+   "layer": 36,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.044541725, "vision": 0.002168055, "controls": 0.086361447, "text": 0.002141474},
+   "fp8": {"all": 0.006895108, "vision": 0.000551132, "controls": 0.013122871, "text": 0.000623503}
+  },
+  {
+   "layer": 37,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.039911367, "vision": 0.002670175, "controls": 0.076065613, "text": 0.00402358},
+   "fp8": {"all": 0.006008441, "vision": 0.000535147, "controls": 0.011329006, "text": 0.000717952}
+  },
+  {
+   "layer": 38,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.031361322, "vision": 0.003160308, "controls": 0.059424729, "text": 0.002612504},
+   "fp8": {"all": 0.006652598, "vision": 0.000832742, "controls": 0.012479963, "text": 0.000637313}
+  },
+  {
+   "layer": 39,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.029226844, "vision": 0.003130725, "controls": 0.055347292, "text": 0.002275849},
+   "fp8": {"all": 0.005414752, "vision": 0.00075283, "controls": 0.010000619, "text": 0.000784574}
+  },
+  {
+   "layer": 40,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.028341459, "vision": 0.00223825, "controls": 0.054110727, "text": 0.002205116},
+   "fp8": {"all": 0.005028491, "vision": 0.000551726, "controls": 0.009376733, "text": 0.00070951}
+  },
+  {
+   "layer": 41,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.022410557, "vision": 0.002355677, "controls": 0.041586839, "text": 0.00375732},
+   "fp8": {"all": 0.004612511, "vision": 0.000467871, "controls": 0.008599559, "text": 0.000702518}
+  },
+  {
+   "layer": 42,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.023567072, "vision": 0.002072507, "controls": 0.044567105, "text": 0.002548924},
+   "fp8": {"all": 0.004005939, "vision": 0.000493747, "controls": 0.007367155, "text": 0.00073258}
+  },
+  {
+   "layer": 43,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.017065895, "vision": 0.002107266, "controls": 0.031912129, "text": 0.0019071},
+   "fp8": {"all": 0.003386051, "vision": 0.000470221, "controls": 0.006199593, "text": 0.000615612}
+  },
+  {
+   "layer": 44,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.015385, "vision": 0.001710728, "controls": 0.028466057, "text": 0.002653004},
+   "fp8": {"all": 0.00257841, "vision": 0.00039424, "controls": 0.004708227, "text": 0.00045206}
+  },
+  {
+   "layer": 45,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.013465672, "vision": 0.001140969, "controls": 0.025068101, "text": 0.002420666},
+   "fp8": {"all": 0.002184442, "vision": 0.000377089, "controls": 0.003948326, "text": 0.000421474}
+  },
+  {
+   "layer": 46,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.012237618, "vision": 0.002170918, "controls": 0.02233926, "text": 0.00178251},
+   "fp8": {"all": 0.002058259, "vision": 0.000329538, "controls": 0.00372701, "text": 0.00041419}
+  },
+  {
+   "layer": 47,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.009742827, "vision": 0.001056999, "controls": 0.01778654, "text": 0.002264211},
+   "fp8": {"all": 0.002006291, "vision": 0.000290096, "controls": 0.003607069, "text": 0.000502343}
+  },
+  {
+   "layer": 48,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.008811943, "vision": 0.000995816, "controls": 0.016337347, "text": 0.001423479},
+   "fp8": {"all": 0.001653752, "vision": 0.000281139, "controls": 0.002939415, "text": 0.000438594}
+  },
+  {
+   "layer": 49,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.007696299, "vision": 0.000701015, "controls": 0.014084309, "text": 0.001880057},
+   "fp8": {"all": 0.001485323, "vision": 0.00026708, "controls": 0.002634192, "text": 0.000388941}
+  },
+  {
+   "layer": 50,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.00784011, "vision": 0.000892003, "controls": 0.014331403, "text": 0.001727301},
+   "fp8": {"all": 0.001483542, "vision": 0.000246006, "controls": 0.002654317, "text": 0.000361279}
+  },
+  {
+   "layer": 51,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.006152715, "vision": 0.000657038, "controls": 0.011357444, "text": 0.00115627},
+   "fp8": {"all": 0.001228182, "vision": 0.000239543, "controls": 0.002137974, "text": 0.000390165}
+  },
+  {
+   "layer": 52,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.005089552, "vision": 0.000555889, "controls": 0.009236823, "text": 0.001303549},
+   "fp8": {"all": 0.00100957, "vision": 0.000187716, "controls": 0.001732134, "text": 0.000390349}
+  },
+  {
+   "layer": 53,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.004522847, "vision": 0.00044713, "controls": 0.007793075, "text": 0.002170325},
+   "fp8": {"all": 0.000917059, "vision": 0.000203324, "controls": 0.001561373, "text": 0.000340741}
+  },
+  {
+   "layer": 54,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.003972497, "vision": 0.000404562, "controls": 0.007029111, "text": 0.00146841},
+   "fp8": {"all": 0.000808786, "vision": 0.000165616, "controls": 0.001371296, "text": 0.000330976}
+  },
+  {
+   "layer": 55,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.00297272, "vision": 0.000314434, "controls": 0.005345252, "text": 0.000888631},
+   "fp8": {"all": 0.00067006, "vision": 0.000172684, "controls": 0.001118083, "text": 0.000270685}
+  },
+  {
+   "layer": 56,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.002704643, "vision": 0.000316398, "controls": 0.004811419, "text": 0.000889028},
+   "fp8": {"all": 0.000679175, "vision": 0.000161209, "controls": 0.001145762, "text": 0.000263225}
+  },
+  {
+   "layer": 57,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.002591469, "vision": 0.000288509, "controls": 0.004617759, "text": 0.000852741},
+   "fp8": {"all": 0.000604482, "vision": 0.00013451, "controls": 0.001027271, "text": 0.000228368}
+  },
+  {
+   "layer": 58,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.002296307, "vision": 0.000278544, "controls": 0.004057146, "text": 0.000806208},
+   "fp8": {"all": 0.000596712, "vision": 0.0001349, "controls": 0.001007372, "text": 0.000238113}
+  },
+  {
+   "layer": 59,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.002241796, "vision": 0.000282267, "controls": 0.003993371, "text": 0.000699367},
+   "fp8": {"all": 0.000543538, "vision": 0.000127813, "controls": 0.000911626, "text": 0.000224372}
+  },
+  {
+   "layer": 60,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.001665443, "vision": 0.000244218, "controls": 0.002886398, "text": 0.000660166},
+   "fp8": {"all": 0.000498519, "vision": 0.000135864, "controls": 0.000810657, "text": 0.000240659}
+  },
+  {
+   "layer": 61,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.001503696, "vision": 0.000235954, "controls": 0.00256059, "text": 0.000680875},
+   "fp8": {"all": 0.000424639, "vision": 0.000137488, "controls": 0.000678328, "text": 0.000205465}
+  },
+  {
+   "layer": 62,
+   "kind": "linear_attention",
+   "nvfp4": {"all": 0.002217303, "vision": 0.000252317, "controls": 0.003940684, "text": 0.000746451},
+   "fp8": {"all": 0.000501609, "vision": 0.000135443, "controls": 0.000822663, "text": 0.000227727}
+  },
+  {
+   "layer": 63,
+   "kind": "full_attention",
+   "nvfp4": {"all": 0.00274362, "vision": 0.000554372, "controls": 0.004675619, "text": 0.001077532},
+   "fp8": {"all": 0.000516034, "vision": 0.00015625, "controls": 0.000808831, "text": 0.000298917}
+  }
+ ]
+}

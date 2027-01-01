@@ -1,8 +1,57 @@
-# Holo4-27B pilot results and methods
+# Holo4-27B comparison
 
-The [three Holo4-27B packs](README.md) differed on one of six simulated business tasks. Stock and K28 completed the operations task. K22 missed it. All three completed marketing. None completed either Ubuntu task. These small, fixed pilots do not establish which pack is better overall.
+K22 stays closer to the original Holo4-27B than the stock 4-bit pack does, in exchange for 2.1 GB and some speed. The [drift measurements](#drift-from-bf16) show a clear gap. The [task samples](#task-samples) and [pilots](#pilot-results) are too small to rank the packs at real work. See the [run index](README.md) for the source, files and recipe.
 
-## Results on one RTX 5090
+## Conditions
+
+- Drift was measured in PyTorch on DGX Spark, before packing, on [55 conversations with 18,058 answer tokens](../../docs/specification/evaluation/drift.md). None of them was used for calibration.
+- For the task samples, BF16 ran in Transformers on DGX Spark. The packs ran in Basalt 0.12.0 on one RTX 5090.
+- The [source check](results/parity.json) covers 1,184 BF16 tensors and finite outputs on four records.
+- The [calibration and test records](README.md#reproduce-a-build) contain private prompts, so this repository holds only the scores.
+
+## Drift from BF16
+
+Mean divergence per answer token with 95% intervals. Lower is closer. Percentages show how often a build prefers the same next token as BF16. The last column divides the stock drift by the K22 drift, resampling whole conversations 5,000 times.
+
+| Answers about | Conversations | Stock NVFP4 | K22 | K28 | K22 is closer than stock by |
+|---|---:|---:|---:|---:|---:|
+| Screenshots | 24 | 0.0321 [0.0272, 0.0377] | 0.0062 [0.0057, 0.0069] | 0.0071 [0.0064, 0.0078] | 5.1× [4.3, 6.1] |
+| Lists of window controls | 12 | 0.0431 [0.0284, 0.0606] | 0.0085 [0.0062, 0.0110] | 0.0094 [0.0065, 0.0127] | 5.1× [4.0, 6.4] |
+| General text | 19 | 0.0234 [0.0174, 0.0317] | 0.0115 [0.0082, 0.0152] | 0.0103 [0.0073, 0.0140] | 2.0× [1.8, 2.4] |
+| All | 55 | 0.0261 [0.0212, 0.0327] | 0.0100 [0.0075, 0.0124] | 0.0094 [0.0071, 0.0118] | 2.6× [2.3, 3.3] |
+| Same next token, all | 55 | 95.27% | 97.08% | 97.20% | |
+
+K22 is 1.14× closer than K28 on screenshots [1.04, 1.26]. K28 is closer on general text. Over all answers the interval between them includes no difference. A K22 variant with calibrated FP8 scales drifted 1.13× as far as K22 [1.04, 1.23]. The [saved scores](results/drift.json) include that variant and the totals per conversation.
+
+## Task samples
+
+Each build had one attempt per item. The [totals](results/tasks.json) also give click distance and box overlap.
+
+| Test | BF16 | Stock NVFP4 | K22 | K28 |
+|---|---:|---:|---:|---:|
+| Synthetic screens: click, point, use controls | 35/36 | 34/36 | 36/36 | 36/36 |
+| Synthetic screens, crowded layouts | 22/24 | 24/24 | 24/24 | 21/24 |
+| GSM8K and MMLU-Pro computer science, no thinking | 28/32 | 23/32 | 26/32 | 25/32 |
+| GSM8K and MMLU-Pro computer science, thinking | 27/32 | 28/32 | 28/32 | 30/32 |
+
+A few items separate the builds, and some compressed packs score above BF16. Read that as noise. The screen tests were drawn by a script and use private prompts, so their scripts are not included.
+
+## Speed
+
+One `basalt-bench` run per pack on an RTX 5090 at a 546 W limit under Windows 11, with INT8 cache, 24,576 tokens of context and drafting on. The [raw figures](results/speed.json) include draft acceptance. K28 was not measured under these conditions.
+
+| Tokens per second | Stock NVFP4 | K22 |
+|---|---:|---:|
+| Reading a 16K prompt | 12,491 | 10,676 |
+| Writing structured output | 701 | 650 |
+| Writing conversation | 233 | 218 |
+| Writing prose | 177 | 169 |
+
+K22 reads about 15% slower and writes 5–7% slower. Single runs cannot show variation.
+
+## Pilot results
+
+The [three Holo4-27B packs](README.md#identify-a-pack) differed on one of six simulated business tasks. Stock and K28 completed the operations task. K22 missed it. All three completed marketing. None completed either Ubuntu task. These small, fixed pilots do not establish which pack is better overall.
 
 The [reviewed totals](results/pilot.json) cover one attempt per pack per selected task. Wins and losses compare each candidate with stock on the same task.
 
@@ -19,7 +68,7 @@ Times are sums for each pack within each suite, rounded to one decimal place. Th
 
 Two earlier OSWorld runs stopped on the first task without a grade. A diagnostic trace identified a screenshot service error. After bounding screenshot polling, we restarted the entire suite from the first task with the same revised procedure for all three packs. Only this complete run contributes to the table. K28 needed one extra screenshot read on the notification task. All six attempts verified offline operation, an unmet starting goal and a clean reset.
 
-## Matched conditions
+## Pilot conditions
 
 Run each suite independently, one pack at a time in index order. Keep the task order, instructions, tool definitions, environment image, grading rules and limits fixed across packs. Use one fresh, isolated container per case, with external access disabled. Relay only the model requests to the local server.
 
@@ -71,4 +120,4 @@ If the screenshot service returns HTTP 500, 502 or 503, allow up to five more re
 - Pair each candidate with stock on the same case. A win means only the candidate passes. A loss means only stock passes. If both pass or both fail the task on valid attempts, the pair is a tie.
 - A wrong answer or invalid model action stays in the denominator. A missing, duplicate, unexpected or out-of-order case, mismatched input, blocked helper, timeout, service failure or unverified isolation, grading or cleanup makes the suite incomplete. Withhold the comparison even if some attempts have scores.
 
-These fixed cases can show differences on individual tasks only. They cannot establish a pack ranking, full benchmark scores or repeated-run variability. Stock is already quantized, so a comparison with it cannot measure quality retained relative to BF16. The [full text benchmark](../../docs/specification/evaluation/benchmark.md) uses a separate baseline and procedure.
+These fixed cases can show differences on individual tasks only. They cannot establish a pack ranking, full benchmark scores or repeated-run variability. Stock is already quantized, so these pilots cannot measure quality retained relative to BF16. See [drift](#drift-from-bf16) for that. The [full text benchmark](../../docs/specification/evaluation/benchmark.md) uses a separate baseline and procedure.

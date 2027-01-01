@@ -38,7 +38,7 @@ Apply every matching row in the same change.
 |---|---|
 | What a capability owns, how it behaves, its entry points and the outcomes to preserve | The capability's `README.md` and topics under [docs/specification/](specification/README.md) |
 | Which capability owns a source path | [implementation.md](specification/implementation.md) |
-| Model identity and architecture | [Qwen](../runs/qwen3.6-35b-distill/README.md) and [Nemotron](../runs/nemotron-3-nano-omni-30b-a3b/README.md) run indexes |
+| Model identity and architecture | [Qwen](../runs/qwen3.6-35b-distill/README.md), [Nemotron](../runs/nemotron-3-nano-omni-30b-a3b/README.md) and [Holo4](../runs/holo4-27b/README.md) run indexes |
 | Release metadata, credit and citations | [Card profiles](specification/run-management/card-profiles.md) |
 | Measured results | The affected run report and the original files in its `results/` directory |
 | Terms | [GLOSSARY.md](../GLOSSARY.md) |

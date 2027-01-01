@@ -1,0 +1,53 @@
+{
+ "integrity": {
+  "tensor_count": 1184,
+  "shard_count": 18,
+  "total_payload_bytes": 54713457120,
+  "dtypes": {"BF16": 1184},
+  "config_sha256": "c0dac651abc94fc028da5ecef306b23c795ec5ebbd3f30b3772c6995f34c8a44",
+  "tokenizer_sha256": "0997f410c57a1f4e53b09e4be8f4a172d90edd9564368fb0847030937229b9f3"
+ },
+ "elapsed_s": 415.31,
+ "forward_checks": [
+  {
+   "domain": "screenshots",
+   "seq_len": 2594,
+   "has_image": true,
+   "assistant_tokens": 182,
+   "top1_id": 248044,
+   "top1_tok": "<|endoftext|>",
+   "top5_ids": [248044, 248045, 248046, 248059, 248069],
+   "last_logit_sha256": "26274312a56ba3b7670d5768b3c36d878980d582d87fc381a2cf11dcdf5154a9"
+  },
+  {
+   "domain": "screenshots",
+   "seq_len": 4173,
+   "has_image": true,
+   "assistant_tokens": 225,
+   "top1_id": 248044,
+   "top1_tok": "<|endoftext|>",
+   "top5_ids": [248044, 92, 248045, 60, 333],
+   "last_logit_sha256": "ef7d77b7d4f469fce5510ea59d0a959ae0c01e13483da04a58fbd6d6df6ca097"
+  },
+  {
+   "domain": "window_controls",
+   "seq_len": 1024,
+   "has_image": false,
+   "assistant_tokens": 768,
+   "top1_id": 220,
+   "top1_tok": " ",
+   "top5_ids": [220, 6679, 22032, 5473, 328],
+   "last_logit_sha256": "ada7fc2d5f21200d015fb9331153e9978c7c67970c070bde9280242b82ae618a"
+  },
+  {
+   "domain": "general_text",
+   "seq_len": 180,
+   "has_image": false,
+   "assistant_tokens": 48,
+   "top1_id": 248045,
+   "top1_tok": "<|im_start|>",
+   "top5_ids": [248045, 248044, 248046, 248069, 198],
+   "last_logit_sha256": "1ad985d73f8cb0de4425833930ee90304dd1f9452c5526b9f3190ba05515489c"
+  }
+ ]
+}

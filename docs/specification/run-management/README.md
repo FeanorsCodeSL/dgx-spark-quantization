@@ -9,7 +9,7 @@ This capability owns run templates, model indexes, artifact layout and manual pu
 
 ## How it behaves
 
-[Create a run](start-run.md) once per base model. Each recipe produces a [separate artifact](artifacts.md). Check its [card](model-card.md) against the [build profile](card-profiles.md) before considering [publication](publication.md). The [Holo4-27B index](../../../runs/holo4-27b/README.md) identifies existing files for a comparison only.
+[Create a run](start-run.md) once per base model. Each recipe produces a [separate artifact](artifacts.md). Check its [card](model-card.md) against the [build profile](card-profiles.md) before considering [publication](publication.md).
 
 ## Where to change it
 

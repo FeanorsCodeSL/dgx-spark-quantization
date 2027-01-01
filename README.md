@@ -9,7 +9,7 @@
 [![Apache 2.0 license](https://img.shields.io/badge/license-Apache_2.0-blue)](LICENSE)
 [![Models on Hugging Face](https://img.shields.io/badge/models-Hugging_Face-f2c04b)](https://huggingface.co/feanors)
 
-Make a smaller version of a model on a single NVIDIA DGX Spark and check how its answers compare with the original. The Nemotron and Qwen reports link to the saved measurements.
+Make a smaller version of a model on a single NVIDIA DGX Spark and check how its answers compare with the original. Each report links to the saved measurements.
 
 ## Results
 
@@ -18,8 +18,9 @@ Make a smaller version of a model on a single NVIDIA DGX Spark and check how its
 | Nemotron 3 Nano Omni 30B | 4-bit AWQ | 62 → 21 GiB | 71.5% → 69.0% | [Weights](https://huggingface.co/feanors/nemotron-3-nano-omni-30b-a3b-awq) · [Report](runs/nemotron-3-nano-omni-30b-a3b/REPORT.md) |
 | Qwen3.6 35B reasoning distill | 8-bit FP8, text only | 67 → 35 GiB | 83.4% → 83.3% | [Weights](https://huggingface.co/feanors/Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-FP8-Dynamic) · [Report](runs/qwen3.6-35b-distill/REPORT.md) |
 | Qwen3.6 35B reasoning distill | 4-bit AWQ | 67 → 24 GiB | 83.4% → 80.7% | [Weights](https://huggingface.co/feanors/Qwen3.6-35B-A3B-Claude-4.7-Opus-Reasoning-Distilled-AWQ-INT4) · [Report](runs/qwen3.6-35b-distill/REPORT.md) |
+| Holo4-27B | Mixed 8-bit and 4-bit, for Basalt | 51 → 25 GiB | Not tested | [Weights](https://huggingface.co/feanors/Holo4-27B-K22-FP8-GPTQ-NVFP4-Basalt) · [Report](runs/holo4-27b/REPORT.md) |
 
-Each row goes from the original 16-bit model to the smaller build. MMLU is a general knowledge test with 14,042 questions. The reports add mathematics and science scores, error ranges and the limits of each comparison.
+Each row goes from the original 16-bit model to the smaller build. MMLU is a general knowledge test with 14,042 questions. Holo4 was checked with smaller tests instead. Its weights are for non-commercial use only. The reports add mathematics and science scores, error ranges and the limits of each comparison.
 
 ## Quick start
 
@@ -40,10 +41,11 @@ Each row goes from the original 16-bit model to the smaller build. MMLU is a gen
 |---|---|---|
 | [Nemotron 3 Nano Omni 30B](runs/nemotron-3-nano-omni-30b-a3b/README.md) | Choose calibrated 4-bit AWQ in compressed-tensors format. NVIDIA's NVFP4 build is a comparison point. | [Compare Nemotron builds and media checks](runs/nemotron-3-nano-omni-30b-a3b/REPORT.md) |
 | [Qwen3.6 35B reasoning distill](runs/qwen3.6-35b-distill/README.md) | Choose dynamic FP8 for text or 4-bit AWQ-GEMM to retain the vision weights. | [Compare Qwen builds](runs/qwen3.6-35b-distill/REPORT.md) |
+| [Holo4-27B](runs/holo4-27b/README.md) | Choose mixed FP8 and NVFP4 to read screenshots on one 32 GB RTX 5090 with Basalt. | [Compare Holo4 with the original and the stock pack](runs/holo4-27b/REPORT.md) |
 
 Use the command for your build. [Nemotron AWQ](docs/specification/quantization/awq-compressed-tensors.md) and [Qwen AWQ](docs/specification/quantization/awq-gemm.md) each need an explicit local source and destination. [Qwen FP8](docs/specification/quantization/fp8-dynamic.md) takes a model ID and cache location.
 
-The [Holo4-27B pilot results](runs/holo4-27b/REPORT.md) compare [three existing model files](runs/holo4-27b/README.md) on an RTX 5090. See which simulated business tasks and offline Ubuntu settings each pack completed.
+[Holo4](docs/specification/quantization/holo4-basalt.md) needs the original weights, a drafter, a Basalt checkout and your own calibration examples.
 
 ## Map
 
