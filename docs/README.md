@@ -12,7 +12,7 @@ Choose a guide for your task. Start at [AGENTS.md](../AGENTS.md) for agent work 
 | Inspect weights or choose a conversion | [Quantization](specification/quantization/README.md) |
 | Apply a memory limit or start vLLM | [Runtime](specification/runtime/README.md) |
 | Probe a model or compare builds | [Evaluation](specification/evaluation/README.md) |
-| Audit a score or check input support | [Qwen comparison](../runs/qwen3.6-35b-distill/REPORT.md) and [Nemotron comparison](../runs/nemotron-3-nano-omni-30b-a3b/REPORT.md) |
+| Audit a score or check input support | [Qwen](../runs/qwen3.6-35b-distill/REPORT.md), [Nemotron](../runs/nemotron-3-nano-omni-30b-a3b/REPORT.md) and [Holo4](../runs/holo4-27b/REPORT.md) comparisons |
 | Check the release identity and credits | [Card profiles](specification/run-management/card-profiles.md) |
 | Find feature acceptance criteria | [User stories](specification/stories.md) |
 | Set up a checkout or select checks | [Engineering](specification/engineering/README.md) |

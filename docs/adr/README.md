@@ -31,6 +31,7 @@ Look here for active choices grouped by capability. Follow [documentation govern
 - [0309 — Stream checkpoint tensors into shards](0309-bounded-output.md)
 - [0310 — Stage FP8 and Nemotron beside their destinations](0310-staging.md)
 - [0311 — Write Qwen GEMM shards directly into the destination](0311-gemm-output.md)
+- [0313 — Keep the most sensitive Holo4 layers at 8 bits](0313-holo4-mixed-precision.md)
 
 ## Runtime
 

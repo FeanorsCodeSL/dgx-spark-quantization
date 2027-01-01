@@ -1,0 +1,37 @@
+{
+  "automationbench": {
+    "attempts": 18,
+    "passes_by_case_in_report_order": [0, 3, 2, 0, 0, 0],
+    "stock": {
+      "passed": 2, "planned": 6, "invalid_replies": 3,
+      "calls": 72, "case_ms": 615469, "inference_ms": 592580
+    },
+    "k22": {
+      "passed": 1, "planned": 6, "won": 0, "lost": 1, "invalid_replies": 3,
+      "calls": 77, "case_ms": 768926, "inference_ms": 745417
+    },
+    "k28": {
+      "passed": 2, "planned": 6, "won": 0, "lost": 0, "invalid_replies": 4,
+      "calls": 72, "case_ms": 809671, "inference_ms": 787686
+    }
+  },
+  "osworld": {
+    "attempts": 6,
+    "passes_by_case_in_report_order": [0, 0],
+    "stock": {
+      "passed": 0, "planned": 2, "invalid_actions": 0,
+      "calls": 34, "case_ms": 286974, "inference_ms": 74708,
+      "startup_ms": 130855, "capture_retries": 0
+    },
+    "k22": {
+      "passed": 0, "planned": 2, "won": 0, "lost": 0, "invalid_actions": 0,
+      "calls": 40, "case_ms": 335710, "inference_ms": 104575,
+      "startup_ms": 117707, "capture_retries": 0
+    },
+    "k28": {
+      "passed": 0, "planned": 2, "won": 0, "lost": 0, "invalid_actions": 0,
+      "calls": 40, "case_ms": 353226, "inference_ms": 103570,
+      "startup_ms": 134348, "capture_retries": 1
+    }
+  }
+}

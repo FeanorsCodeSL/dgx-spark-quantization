@@ -40,6 +40,18 @@ _Avoid_: calibrated Qwen [the GEMM recipe reads no prompts].
 Round-to-nearest conversion from weight values alone.
 _Avoid_: calibration [uses example inputs].
 
+**GPTQ**:
+Calibrated rounding that adjusts the remaining weights to offset the error of those already rounded.
+_Avoid_: RTN [reads no examples].
+
+**NVFP4**:
+NVIDIA's 4-bit floating-point weight format with one 8-bit scale per 16 values.
+_Avoid_: FP4 [names no scale layout].
+
+**Drafter**:
+A small model that proposes tokens for the main model to accept or reject.
+_Avoid_: assistant [the role that replies in a conversation].
+
 **Shard**:
 One file holding part of a checkpoint's tensors.
 _Avoid_: checkpoint [the full set of model files].
@@ -63,6 +75,10 @@ _Avoid_: benchmark [a scored task set], quality guarantee [a claim beyond the ch
 **Baseline**:
 The same model in its original BF16 weight format, measured under comparable settings.
 _Avoid_: published score [a measurement under potentially different conditions].
+
+**Drift**:
+How far a build's next-token predictions move from the baseline on the same text.
+_Avoid_: accuracy loss [a change in task scores].
 
 **Percentage point**:
 One unit of difference between two scores expressed as percentages.

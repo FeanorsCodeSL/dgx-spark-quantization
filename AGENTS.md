@@ -12,6 +12,7 @@ DGX Spark Quantization converts model weights and compares builds on a single DG
 | Guard a process or serve a model | [Runtime](docs/specification/runtime/README.md) |
 | Check responses or compare benchmark results | [Evaluation](docs/specification/evaluation/README.md) |
 | Trace a score, warning or media result | [Qwen](runs/qwen3.6-35b-distill/REPORT.md) and [Nemotron](runs/nemotron-3-nano-omni-30b-a3b/REPORT.md) |
+| Rebuild or identify a Holo4 pack | [Run index](runs/holo4-27b/README.md), [conversion](docs/specification/quantization/holo4-basalt.md) and [results](runs/holo4-27b/REPORT.md) |
 | Find a guide or its sources and tests | [Documentation](docs/README.md) and [repository navigation map](docs/REPO_NAVIGATION_MAP.md) |
 | Identify a source owner | [Implementation map](docs/specification/implementation.md) |
 | Find shared rules or supporting material | [References](docs/specification/references.md) |

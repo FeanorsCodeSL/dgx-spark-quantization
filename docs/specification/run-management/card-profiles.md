@@ -169,6 +169,54 @@ Link the [Nemotron report](../../../runs/nemotron-3-nano-omni-30b-a3b/REPORT.md)
 }
 ```
 
+## Holo4-27B K22
+
+[Model repository](https://huggingface.co/feanors/Holo4-27B-K22-FP8-GPTQ-NVFP4-Basalt)
+
+```yaml
+---
+license: cc-by-nc-4.0
+language:
+- en
+- es
+library_name: basalt
+pipeline_tag: image-text-to-text
+tags:
+- basalt
+- holo4
+- qwen3.8
+- multimodal
+- vision-language
+- computer-use
+- agent
+- nvfp4
+- fp8
+- gptq
+- quantization
+- speculative-decoding
+base_model: Hcompany/Holo4-27B
+base_model_relation: quantized
+quantized_by: feanors
+inference: false
+---
+```
+
+State the non-commercial limit near the top of the card. The package holds one `.basalt` file, the card, `LICENSE` with CC BY-NC 4.0 for Holo4 and the build, and `LICENSE-APACHE` for Qwen3.8 and the drafter. Describe the changes made to the weights, as the license requires. Compare the file with the [pack index](../../../runs/holo4-27b/README.md#identify-a-pack).
+
+Credit [H Company](https://huggingface.co/Hcompany) for Holo4, the [Qwen team](https://huggingface.co/Qwen) for Qwen3.8, [z-lab](https://huggingface.co/z-lab/Qwen3.8-27B-DFlash2) for the drafter, [Basalt](https://github.com/jesdga95/basalt) for the engine and format, [ajgazin](https://huggingface.co/ajgazin/Holo4-27B-NVFP4-Basalt) for the stock pack, [FITQ](https://github.com/Morrowmake/fitq) for the general text samples and [Frantar et al.](https://arxiv.org/abs/2210.17323) for GPTQ.
+
+Take figures from the [Holo4 report](../../../runs/holo4-27b/REPORT.md). Present drift as the main evidence and the task tests as small samples.
+
+```bibtex
+@misc{feanorscode_holo4_27b_k22_basalt_2027,
+  title  = {Holo4-27B --- K22 mixed FP8 / NVFP4 (GPTQ) for Basalt},
+  author = {feanors (FeanorsCode)},
+  year   = {2027},
+  url    = {https://huggingface.co/feanors/Holo4-27B-K22-FP8-GPTQ-NVFP4-Basalt},
+  note   = {Mixed FP8 and GPTQ-calibrated NVFP4 quantization of Hcompany/Holo4-27B}
+}
+```
+
 ## Limits
 
 Credit [FeanorsCode](https://feanorscode.com) for quantization and [FeanorsCodeSL/dgx-spark-quantization](https://github.com/FeanorsCodeSL/dgx-spark-quantization) for the [Apache-2.0 code](../../../LICENSE). Distinguish the code license from weight terms. Credit [vLLM](https://github.com/vllm-project/vllm), [eugr's DGX Spark image](https://github.com/eugr/spark-vllm-docker), [EleutherAI's evaluation harness](https://github.com/EleutherAI/lm-evaluation-harness), [Hugging Face](https://huggingface.co) for Transformers, safetensors and the Hub, and [PyTorch](https://pytorch.org) for tensor operations. Identify the NVIDIA DGX Spark hardware without implying NVIDIA affiliation.

@@ -51,6 +51,8 @@ PYTHONPATH=runs/qwen3.6-35b-distill/recipes python -B -c "from awq_gemm import r
 HF_HUB_OFFLINE=1 python -B runs/nemotron-3-nano-omni-30b-a3b/recipes/awq_compressed_tensors.py --selftest
 ```
 
+For Holo4, rank the saved layer measurements with the [conversion guide's command](../specification/quantization/holo4-basalt.md#flow) and require the [recorded choice](../../runs/holo4-27b/results/build.json). The recipes have no self-test, so a change to the conversion arithmetic needs an authorized conversion and [drift check](../specification/evaluation/drift.md).
+
 For the running service, use the probe shell. Require the exact ID and four correct visible answers in the transcript. The script can count matches inside reasoning as passes, so inspect the final answers.
 
 ```bash
@@ -79,7 +81,7 @@ Check each media verdict and the actual answers. Inspect `full/run.log` for zero
 
 For a focused ticket parse changed scripts, run the exact affected tests with visible selection and check the listed documentation paths changed. For the classifier use `python -B -m pytest -p no:cacheprovider -v runs/nemotron-3-nano-omni-30b-a3b/recipes/test_module_classify.py`. Document any missing coverage. There is no compiled build or aggregate quality target.
 
-The coordinator runs the complete sequence once per integrated wave before marking tickets done or starting dependent work. Use Bash with each failed command stopping the sequence. The current inventory is three launchers, nine Python files, twenty result JSON files and 63 classifier cases. Reconcile additions and removals explicitly. On a host without pytest in the active interpreter the cached alternative is `uv run --offline --no-project --with pytest==9.2.0 --with packaging==26.2 --with pygments==2.20.0 python -B -m pytest -p no:cacheprovider -q runs`.
+The coordinator runs the complete sequence once per integrated wave before marking tickets done or starting dependent work. Use Bash with each failed command stopping the sequence. The current inventory is three launchers, 16 Python files, 27 result JSON files including seven for [Holo4](../../runs/holo4-27b/results) and 63 classifier cases. Reconcile additions and removals explicitly. On a host without pytest in the active interpreter the cached alternative is `uv run --offline --no-project --with pytest==9.2.0 --with packaging==26.2 --with pygments==2.20.0 python -B -m pytest -p no:cacheprovider -q runs`.
 
 ```bash
 set -e
